@@ -12,21 +12,30 @@ On the cloud site, the Vector Cloud then talks to the Developer Cloud. This is w
 In this section we will explain what makes a watch face, and give a high level overview of how one would go about building one.
 
 ## Streams
-In this section we will explain what makes a stream, and give a high level overview of how one would go about building one.
 
-**Stream data sources.**
-Some are on the watch (ex: steps), some are on the phone (ex: events), some are in the cloud (ex: weather)
+A stream is a piece of information that lives on one or more watch faces. The data that is being displayed on a stream can come from the watch (ex: steps), the phone (ex: events), or from the cloud (ex: weather).
+
+Third party developers can develop cloud streams that usually connect to a 3rd party service (ex: Weather) to display data that is relevant to the current user.
 
 **A stream might require authentication.**
+
 Example: Facebook.
 When setting up a stream, you can provide a oAuth URL that will be prompted when the user downloads the stream on their phone. Once authenticated, an oAuth token will be generated and passed on to the Developer Cloud with every call.
 
 **A stream might require some configuration options.**
+
 Example: Weather.
 When a user is adding the stream to a watch face, they might be prompted with some configuration options. For example, the Weather stream asks for a city (as a text field), while the Date stream will ask for a date format (as a grid).
 
 **A stream might need to update on a regular basis**
+
 Example: Facebook, Weather.
-Once a user added the Weather stream to their watch face, they expect it to update on a regular basis with the most recent information.
+Once a user added the Weather stream to their watch face, they expect it to update on a regular basis with the most recent information. There are two type of updates: scheduled and event-based.
+
+The weather stream will update every 30 minutes. This means that in the Developer Cloud the developer can write code that, every 30 minutes, will wake up the script, make the required API calls to the 3rd party weather service they might use, and send weather stream updates to all the users that are "listening". 
+
+The Facebook stream can update based on an event. This means that in the Developer Cloud one can implement an endpoint that can be called by the Facebook cloud whenever an event occurs. For example, you might register to get updates when you get new likes on one of your posts.
 
 ## Watch Apps
+
+In this section we will explain what makes a watch app, and give a high level overview of how one would go about building one.
