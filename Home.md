@@ -10,6 +10,8 @@ On the cloud site, the Vector Cloud then talks to the Developer Cloud. This is w
 
 The Developer Cloud consists of a set of Docker containers where your code will actually run. 
 
+![](https://raw.githubusercontent.com/VectorWatch/Developer-Platform/master/assets/platform.png)
+
 ## Watch Faces
 In this section we will explain what makes a watch face, and give a high level overview of how one would go about building one.
 
