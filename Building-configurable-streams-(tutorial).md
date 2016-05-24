@@ -16,7 +16,27 @@ vectorWatch.on('config', function(event, response) {
     // your stream was just dragged onto a watch face
     console.log('on config');
 
+    var what = response.createGridList('What');
+    what.addOption('Hello', 'Hello');
+    what.addOption('Bienvenue', 'Bienvenue');
+    what.addOption('Hola', 'Hola');
+
     response.send();
 });
 ```
-Tutorial contents TBD
+
+So now, you add the stream to a watch face (in the emulator on on your phone), you will be asked to choose one of the options defined above before the stream gets added to the watch face.
+
+But no matter the choice, the same "Hello World!" text will show up on the watch face. This is because when the "subscribe" event is triggered, the previous user selection is ignored.
+
+To take it into account, you simply need to update the "subscribe" event code to something like:
+
+```js
+vectorWatch.on('subscribe', function(event, response) {
+    // your stream was added to a watch face
+    console.log('on subscribe');
+
+    response.setValue(event.getUserSettings().settings['What'].name);
+    response.send();
+});
+```
