@@ -8,8 +8,12 @@ The user's phone is then connected to the Vector Cloud using either 4G ora WiFi 
 
 On the cloud site, the Vector Cloud then talks to the Developer Cloud. This is where your code is usually hosted.
 
+The Developer Cloud consists of a set of Docker containers where your code will actually run. 
+
 ## Watch Faces
 In this section we will explain what makes a watch face, and give a high level overview of how one would go about building one.
+
+See http://developer.vectorwatch.com/platform/ to start building your own watch faces.
 
 ## Streams
 
