@@ -40,3 +40,5 @@ vectorWatch.on('subscribe', function(event, response) {
     response.send();
 });
 ```
+
+At this point you can also `console.log(event.getUserSettings());` to get a better understanding of what you can work with.
