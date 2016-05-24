@@ -13,3 +13,11 @@ To create your first stream, please head over to http://developer.vectorwatch.co
 
 Next, Specify a name and a description for your stream. Let's call it "Hello World".
 
+In the newly created stream, copy and paste the contents of the hello world stream from here:  https://github.com/VectorWatch/Developer-Platform/blob/master/streams/hello-world.js
+
+Now simply save the stream, and make sure that it is running (i.e. the Run button on top is red). Next - let's test this stream.
+
+## Testing your stream using our emulator
+
+## Testing your stream on your own watch
+
