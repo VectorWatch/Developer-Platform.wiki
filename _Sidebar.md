@@ -1,5 +1,7 @@
 [Platform Overview](https://github.com/VectorWatch/Developer-Platform/wiki)
+
 [Getting Started](https://github.com/VectorWatch/Developer-Platform/wiki/Getting-Started-with-Vector-Watch-Streams)
+
 Tutorials
 * [Hello World Stream](https://github.com/VectorWatch/Developer-Platform/wiki/Getting-Started-with-Vector-Watch-Streams)
 * [Building configurable streams](https://github.com/VectorWatch/Developer-Platform/wiki/Building-configurable-streams-(tutorial))
