@@ -1,4 +1,6 @@
-The stream we will be creating in this section will be very basic - it will display a "Hello World" message on your watch.
+Please make sure you read [this section](https://github.com/VectorWatch/Developer-Platform/wiki#streams) before moving forward.
+
+We'll start exploring the Vector Watch platform by creating a very basic stream that will display a "Hello World" message on your watch.
 
 A few things you should know about our cloud streams:
 
