@@ -125,3 +125,9 @@ vectorWatch.on('options', function(event, response) {
     return response;
 });
 ```
+
+At this point you have a dynamic configuration screen for your stream. Feel free to play with it on your watch or in the emulator.
+
+You can find the final code for this sample in the [configrable-dynamic.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/configurable-dynamic.js) file in this repository.
+
+Next - .
