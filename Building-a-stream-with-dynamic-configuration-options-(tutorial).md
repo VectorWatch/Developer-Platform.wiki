@@ -104,7 +104,7 @@ vectorWatch.on('options', function(event, response) {
         case 'Who':
             switch(event.req.body.userSettings['Who'].name) {
                 case 'Hello':
-                    response.addOption("Frield");
+                    response.addOption("Friend");
                     response.addOption("Vector");
                     response.addOption("World");
                     break;
