@@ -69,7 +69,10 @@ function pushUpdates() {
         }
     });
 }
-
 ```
+
+You should be set now. Try testing the stream in the emulator on your watch. 
+
+You can find the final code for this sample in the [updating.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/updating.js) file in this repository.
 
 Next up - [we'll build a stream that requires authentication](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-requires-authentication-(tutorial)).
