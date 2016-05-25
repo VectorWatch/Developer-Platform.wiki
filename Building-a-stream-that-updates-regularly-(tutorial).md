@@ -46,13 +46,19 @@ Let's also add the node-schedule dependency that will let us run scheduled jobs.
 var Schedule = require('node-schedule');
 ```
 
-Then, when starting your server (usually at the end of your file), add a callback for your code that will schedule the update job:
+Then, when starting your server (usually at the end of your file), add a callback for your code that will schedule the update job, and define the job scheduling function:
 
 ```js
+function scheduleJob() {
+    var scheduleRule = new Schedule.RecurrenceRule();
+    scheduleRule.minute = [15, 45]; // will execute at :15 and :45 every hour
+    Schedule.scheduleJob(scheduleRule, pushUpdates);
+}
+
 vectorWatch.createServer(scheduleJob);
 ```
 
-Now all that's left is to define the `scheduleJob` function - that will do the actual push updates:
+Now all that's left is to define the `pushUpdates` function - that will do the actual push updates:
 
 ```js
 function pushUpdates() {
@@ -64,11 +70,6 @@ function pushUpdates() {
     });
 }
 
-function scheduleJob() {
-    var scheduleRule = new Schedule.RecurrenceRule();
-    scheduleRule.minute = [15, 45]; // will execute at :15 and :45 every hour
-    Schedule.scheduleJob(scheduleRule, pushUpdates);
-}
 ```
 
 Next up - [we'll build a stream that requires authentication](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-requires-authentication-(tutorial)).
