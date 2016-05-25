@@ -20,14 +20,14 @@ vectorWatch.on('config', function(event, response) {
     console.log('on config');
 
     var what = response.createGridList('What');
-    what.addOption('Hello', 'Hello');
-    what.addOption('Bonjour', 'Bonjour');
-    what.addOption('Hola', 'Hola');
+    what.addOption('Hello');
+    what.addOption('Bonjour');
+    what.addOption('Hola');
 
     var who = response.createAutocomplete('Who');
-    who.addOption('Friend', 'Friend');
-    who.addOption('Vector', 'Vector');
-    who.addOption('World', 'World');
+    who.addOption('Friend');
+    who.addOption('Vector');
+    who.addOption('World');
 
     response.send();
 });
