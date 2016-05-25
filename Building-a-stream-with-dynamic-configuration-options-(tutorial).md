@@ -1,0 +1,61 @@
+In this tutorial we will be explaining how to create a stream that will be configurable in two steps, and the second step depends on the choices that the user made in the 1st step.
+
+Some streams that use this functionality are:
+
+* The Facebook stream - that will first ask if you want to show data from your profile or some page you are managing and then, based on your selection, will ask to choose from a different set of options.
+
+In this case, the stream configuration will feel more like a wizard, with two or more steps to go through.
+
+The code in this tutorial is based on the [Building Configurable Streams tutorial](https://github.com/VectorWatch/Developer-Platform/wiki/Building-configurable-streams-(tutorial)), so please make sure you go over that sample before continuing with this one.
+
+In the previous tutorial, we have seen that the "config" event is triggered in your code when a user adds a stream to a watch face, while returning the list of options a user can choose from.
+
+Let's now see what needs to be changed in order to add a second step in the stream configuration wizard.
+
+When the "config" event was triggering, we were creating a new GridList element, and were adding it to the response object. To add a second step, all that we'll need to do now is to add a second element to the response object. This time - it will be an Autocomplete text element:
+
+```js
+vectorWatch.on('config', function(event, response) {
+    // your stream was just dragged onto a watch face
+    console.log('on config');
+
+    var what = response.createGridList('What');
+    what.addOption('Hello', 'Hello');
+    what.addOption('Bonjour', 'Bonjour');
+    what.addOption('Hola', 'Hola');
+
+    var who = response.createAutocomplete('Who');
+    who.addOption('Friend', 'Friend');
+    who.addOption('Vector', 'Vector');
+    who.addOption('World', 'World');
+
+    response.send();
+});
+```
+
+So now, you add the stream to a watch face (in the emulator on on your phone), you will go through a two-step wizard to choose your options.
+
+But no matter the choice, the second option will be ignored. This is because when the "subscribe" event is triggered, only the first option is taken into account.
+
+To use the second option as well, you simply need to update the "subscribe" event code to something like:
+
+```js
+vectorWatch.on('subscribe', function(event, response) {
+    // your stream was added to a watch face
+    console.log('on subscribe');
+
+    var settings = event.getUserSettings().settings;
+    var streamText = settings['What'].name + ' ' + settings['Who'].name;
+
+    response.setValue(streamText);
+    response.send();
+});
+```
+
+Great, now we have it working. A two-step stream configuration wizard. Still, this is not what our goal was. Our goal was to have the 2nd step show values based on what the user chose in the first step. So how do we do this?
+
+When the "config" event is triggered, we now send the elements (a grid and an autocomplete field) together with their data. What we need to do instead is specify that we are talking about dynamically-populated options. Here is how to do that:
+
+```js
+
+```
