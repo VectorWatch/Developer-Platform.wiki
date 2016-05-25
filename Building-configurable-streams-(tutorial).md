@@ -1,5 +1,7 @@
 In this tutorial we will be explaining how to create a stream that requires configuration options when adding it to a watch face.
 
+The code in this tutorial is based on the [Hello World Stream tutorial](https://github.com/VectorWatch/Developer-Platform/wiki/Getting-Started-with-Vector-Watch-Streams), so please make sure you go over that sample before continuing with this one.
+
 Some streams that use this functionality are:
 
 * The date stream - that will ask for a date format once added to a watch face
