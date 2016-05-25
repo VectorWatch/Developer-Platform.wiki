@@ -57,5 +57,40 @@ Great, now we have it working. A two-step stream configuration wizard. Still, th
 When the "config" event is triggered, we now send the elements (a grid and an autocomplete field) together with their data. What we need to do instead is specify that we are talking about dynamically-populated options. Here is how to do that:
 
 ```js
+vectorWatch.on('config', function(event, response) {
+    // your stream was just dragged onto a watch face
+    console.log('on config');
 
+    var what = response.createGridList('What');
+    what.setDynamic(true);
+    what.addOption('Hello', 'Hello');
+    what.addOption('Bonjour', 'Bonjour');
+    what.addOption('Hola', 'Hola');
+
+    var who = response.createAutocomplete('Who');
+    who.setDynamic(true);
+
+    response.send();
+});
 ```
+
+Have you noticed the `.setDynamic(true);` call? This is what makes a list or a grid dynamic.
+
+But now - there should be another event that is triggered to load those dynamic options based on the users' choice. That event is called "options".
+
+In our case, let's return a different list of potential elements as follows:
+
+* Hello
+ * Frield
+ * Vector
+ * World
+* Bonjour
+ * Mon Mmi
+ * Vector
+ * Le Monde
+* Hola
+ * Amigo
+ * Vector
+ * Mundo
+
+Here is the code you need to add in order to return the correct values.
