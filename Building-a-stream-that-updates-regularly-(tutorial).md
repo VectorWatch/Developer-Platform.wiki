@@ -67,7 +67,7 @@ function pushUpdates() {
 function scheduleJob() {
     var scheduleRule = new Schedule.RecurrenceRule();
     scheduleRule.minute = [15, 45]; // will execute at :15 and :45 every hour
-    schedule.scheduleJob(scheduleRule, pushUpdates);
+    Schedule.scheduleJob(scheduleRule, pushUpdates);
 }
 ```
 
