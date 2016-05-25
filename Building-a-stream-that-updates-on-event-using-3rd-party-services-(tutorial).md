@@ -2,7 +2,21 @@ In this tutorial we will be explaining how to create a stream that can be called
 
 Some streams that use this functionality are:
 
-The Facebook stream (# of likes on my last post) - that will update when getting new likes.
+* The Facebook stream (# of likes on my last post) - that will update when getting new likes.
 More: https://developers.facebook.com/docs/graph-api/webhooks
 
-Tutorial contents TBD
+The code in this tutorial is based on the [Hello World Stream tutorial](https://github.com/VectorWatch/Developer-Platform/wiki/Getting-Started-with-Vector-Watch-Streams), so please make sure you go over that sample before continuing with this one.
+
+In the Hello World stream we built a stream that was showing a basic "Hello World!" text on a user's watch. In this tutorial we will update it to ...........
+
+..............
+
+..............
+
+..............
+
+You should be set now. Try testing the stream in the emulator on your watch. 
+
+You can find the final code for this sample in the [webhooks.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/webhooks.js) file in this repository.
+
+Next up - [we'll build an exchange rate stream](https://github.com/VectorWatch/Developer-Platform/wiki/Building-an-Exchange-Rate-Stream-(tutorial)).
