@@ -28,4 +28,41 @@ function getCurrentTime() {
 }
 ```
 
+Now, when a user adds the stream to a watch face, the current server time is displayed on the watch. Next - let's see how we can update it on a regular basis.
+
+To be able to update the stream value, you'll have to use the vectorwatch-storageprovider, which will expose all the data that you need to send those stream push updates.
+
+To use the storage provider, make sure you require, instantiate and link it to the vectorWatch object:
+
+```js
+var StorageProvider = require('vectorwatch-storageprovider');
+var storageProvider = new StorageProvider();
+vectorWatch.setStorageProvider(storageProvider);
+```
+
+Then, when starting your server (usually at the end of your file), add a callback for your code that will schedule the update job:
+
+```js
+vectorWatch.createServer(scheduleJob);
+```
+
+Now all that's left is to define the `scheduleJob` function - that will do the actual push updates:
+
+```js
+function pushUpdates() {
+    var streamText = getCurrentTime();
+    storageProvider.getAllUserSettingsAsync().then(function(records) {
+        for (var i=0; i<records.length; i++) {
+            vectorWatch.pushStreamValue(records[i].channelLabel, streamText);
+        }
+    });
+}
+
+function scheduleJob() {
+    var scheduleRule = new schedule.RecurrenceRule();
+    scheduleRule.minute = [15, 45]; // will execute at :15 and :45 every hour
+    schedule.scheduleJob(scheduleRule, pushUpdates);
+}
+```
+
 Next up - [we'll build a stream that requires authentication](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-requires-authentication-(tutorial)).
