@@ -50,3 +50,5 @@ You might have noticed that at the top of the sample code there is a "debugger;"
 Simply open the Development Tools on your browser and hit the "Run" button at the top of the code editor. At this point your code will stop at the "debugger" line. You can now scroll down in the Developer Tools source view and add breakpoints next to all the "console.log" lines and continue with the execution of the script.
 
 At this point when you will be adding the stream to a watch face (in the emulator or on your phone), the code will break and you can start debugging it.
+
+Next up - [let's build a stream that requires configuration options](https://github.com/VectorWatch/Developer-Platform/wiki/Building-configurable-streams-(tutorial)).
