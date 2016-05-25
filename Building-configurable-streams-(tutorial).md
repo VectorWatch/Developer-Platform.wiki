@@ -46,3 +46,5 @@ vectorWatch.on('subscribe', function(event, response) {
 At this point you can also `console.log(event.getUserSettings());` to get a better understanding of what you can work with.
 
 You can find the final code for this sample in the [configrable.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/configurable.js) file in this repository.
+
+Next -[let's see how we can create dynamic stream options](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-with-dynamic-configuration-options-(tutorial)).
