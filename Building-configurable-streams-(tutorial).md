@@ -19,9 +19,9 @@ vectorWatch.on('config', function(event, response) {
     console.log('on config');
 
     var what = response.createGridList('What');
-    what.addOption('Hello', 'Hello');
-    what.addOption('Bienvenue', 'Bienvenue');
-    what.addOption('Hola', 'Hola');
+    what.addOption('Hello');
+    what.addOption('Bienvenue');
+    what.addOption('Hola');
 
     response.send();
 });
