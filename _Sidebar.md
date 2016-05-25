@@ -5,6 +5,7 @@
 Tutorials
 * [Hello World Stream](https://github.com/VectorWatch/Developer-Platform/wiki/Getting-Started-with-Vector-Watch-Streams)
 * [Building configurable streams](https://github.com/VectorWatch/Developer-Platform/wiki/Building-configurable-streams-(tutorial))
+* [Building a stream with dynamic options](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-with-dynamic-configuration-options-(tutorial))
 * [Building a stream that updates regularly](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-regularly-(tutorial))
 * [Building a stream that require authentication](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-require-authentication-(tutorial))
 * [Building a stream that updates on event](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-on-event-using-3rd-party-services-(tutorial))
