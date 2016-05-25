@@ -63,9 +63,9 @@ vectorWatch.on('config', function(event, response) {
 
     var what = response.createGridList('What');
     what.setDynamic(true);
-    what.addOption('Hello', 'Hello');
-    what.addOption('Bonjour', 'Bonjour');
-    what.addOption('Hola', 'Hola');
+    what.addOption('Hello');
+    what.addOption('Bonjour');
+    what.addOption('Hola');
 
     var who = response.createAutocomplete('Who');
     who.setDynamic(true);
@@ -85,7 +85,7 @@ In our case, let's return a different list of potential elements as follows:
  * Vector
  * World
 * Bonjour
- * Mon Mmi
+ * Mon Ami
  * Vector
  * Le Monde
 * Hola
@@ -93,4 +93,35 @@ In our case, let's return a different list of potential elements as follows:
  * Vector
  * Mundo
 
-Here is the code you need to add in order to return the correct values.
+Here is the code you need to add in order to return the correct values:
+
+```js
+vectorWatch.on('options', function(event, response) {
+    // dynamic options for a specific setting name was requested
+    console.log('on options');
+
+    switch(event.req.body.settingName) {
+        case 'Who':
+            switch(event.req.body.userSettings[Who].name) {
+                case 'Hello':
+                    response.addOption("Frield");
+                    response.addOption("Vector");
+                    response.addOption("World");
+                    break;
+                case 'Bienvenue':
+                    response.addOption("Mon Ami");
+                    response.addOption("Vector");
+                    response.addOption("Le Monde");
+                    break;
+                case 'Hola':
+                    response.addOption("Amigo");
+                    response.addOption("Vector");
+                    response.addOption("Mundo");
+                    break;
+            }
+            break;
+    }
+
+    return response;
+});
+```
