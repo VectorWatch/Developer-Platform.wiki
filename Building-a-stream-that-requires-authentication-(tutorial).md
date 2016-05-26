@@ -26,7 +26,7 @@ var authProvider = new OAuth2Provider (StorageProvider, {
     authorizeUrl: 'https://www.facebook.com/dialog/oauth?response_type=code&scope=user_events,user_posts'
 });
 
-vectorWatch.setStorageProvider(storageProvider);
+vectorWatch.setStorageProvider(StorageProvider);
 vectorWatch.setAuthProvider(authProvider);
 ```
 
