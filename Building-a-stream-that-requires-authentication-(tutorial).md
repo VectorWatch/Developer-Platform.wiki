@@ -34,10 +34,37 @@ When downloading this stream on the emulator or on you watch, you will first be 
 
 After adding the stream to a watch face, you will see that the stream text is still "Hello World!". What we need to do next is call a Facebook API that will return the user's number of Facebook friends so that we can display it in the stream text.
 
-To do this, we will use a Promise, make the API call, then return from the parent event call:
-
 ```js
-code here
+vectorWatch.on('subscribe', function(event, response) {
+    // your stream was added to a watch face
+    logger.info('on subscribe');
+
+    var settings = event.getUserSettings().settings;
+
+    event.getAuthTokensAsync().then(function(authTokens) {
+        if (!authTokens) {
+            response.sendInvalidAuthTokens();
+        }
+
+        var url = "https://graph.facebook.com/v2.6/me/?fields=id%2Cname";
+
+        authProvider.get(url, authTokens.access_token, function (err, data) {
+            if (err) {
+                response.setValue("ERROR");
+                logger.error(err);
+            } else {
+                try {
+                    var data = JSON.parse(data);
+                    response.setValue(data['name']);
+                } catch (err) {
+                    response.setValue("ERROR");
+                    return logger.error(err);
+                }
+            }
+            response.send();
+        });
+    });
+});
 ```
 
 You should be set now. Try testing the stream in the emulator on your watch. 
