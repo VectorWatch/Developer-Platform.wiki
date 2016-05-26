@@ -16,7 +16,7 @@ Here is a code sample that will display a basic grid for the user to choose from
 ```js
 vectorWatch.on('config', function(event, response) {
     // your stream was just dragged onto a watch face
-    console.log('on config');
+    logger.info('on config');
 
     var what = response.createGridList('What');
     what.addOption('Hello');
@@ -36,14 +36,22 @@ To take it into account, you simply need to update the "subscribe" event code to
 ```js
 vectorWatch.on('subscribe', function(event, response) {
     // your stream was added to a watch face
-    console.log('on subscribe');
+    var streamText;
+    try {
+        streamText = event.getUserSettings().settings['What'].name;
+        logger.info('on subscribe: ' + streamText);
+    } catch(err) {
+        logger.error('on subscribe - malformed user setting: ' + err.message);
+        streamText = 'ERROR';
+    }
 
-    response.setValue(event.getUserSettings().settings['What'].name);
+    response.setValue(streamText);
+
     response.send();
 });
 ```
 
-At this point you can also `console.log(event.getUserSettings());` to get a better understanding of what you can work with.
+At this point you can also `logger.info(event.getUserSettings());` to get a better understanding of what you can work with.
 
 You can find the final code for this sample in the [configrable.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/configurable.js) file in this repository.
 
