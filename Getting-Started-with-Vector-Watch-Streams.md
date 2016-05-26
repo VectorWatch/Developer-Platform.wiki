@@ -47,7 +47,9 @@ Simply download it, then go back in the watch maker and add it on to one of your
 
 You might have noticed that at the top of the sample code there is a "debugger;" line. This will be used to trigger the browser debugger.
 
-Simply open the Development Tools on your browser and hit the "Run" button at the top of the code editor. At this point your code will stop at the "debugger" line. You can now scroll down in the Developer Tools source view and add breakpoints next to all the "console.log" lines and continue with the execution of the script.
+Simply open the Development Tools on your browser and hit the "Run" button at the top of the code editor. At this point your code will stop at the "debugger" line. You can now scroll down in the Developer Tools source view and add breakpoints next to all the `vectorWatch.logger.info` lines and continue with the execution of the script.
+
+Please note that we are using `vectorWatch.logger.info` instead of `console.log` as when this will run in a docker, all the logging will be saved and available for you at a later stage for production debugging purposes. The logger we use has multiple levels, so besides of `vectorWatch.logger.info` you can also use `vectorWatch.logger.error`.
 
 At this point when you will be adding the stream to a watch face (in the emulator or on your phone), the code will break and you can start debugging it.
 
