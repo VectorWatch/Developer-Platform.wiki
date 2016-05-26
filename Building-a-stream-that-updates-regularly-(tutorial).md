@@ -14,7 +14,7 @@ First, we'll make sure that when the "subscribe" event returns the current time 
 ```js
 vectorWatch.on('subscribe', function(event, response) {
     // your stream was added to a watch face
-    console.log('on subscribe');
+    logger.info('on subscribe');
  
     var streamText = getCurrentTime();
 
