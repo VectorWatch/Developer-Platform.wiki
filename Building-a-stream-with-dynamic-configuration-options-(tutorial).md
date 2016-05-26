@@ -17,7 +17,7 @@ When the "config" event was triggering, we were creating a new GridList element,
 ```js
 vectorWatch.on('config', function(event, response) {
     // your stream was just dragged onto a watch face
-    console.log('on config');
+    logger.info('on config');
 
     var what = response.createGridList('What');
     what.addOption('Hello');
@@ -42,7 +42,7 @@ To use the second option as well, you simply need to update the "subscribe" even
 ```js
 vectorWatch.on('subscribe', function(event, response) {
     // your stream was added to a watch face
-    console.log('on subscribe');
+    logger.info('on subscribe');
 
     var settings = event.getUserSettings().settings;
     var streamText = settings['What'].name + ' ' + settings['Who'].name;
@@ -59,7 +59,7 @@ When the "config" event is triggered, we now send the elements (a grid and an au
 ```js
 vectorWatch.on('config', function(event, response) {
     // your stream was just dragged onto a watch face
-    console.log('on config');
+    logger.info('on config');
 
     var what = response.createGridList('What');
     what.setDynamic(true);
@@ -98,7 +98,7 @@ Here is the code you need to add in order to return the correct values:
 ```js
 vectorWatch.on('options', function(event, response) {
     // dynamic options for a specific setting name was requested
-    console.log('on options');
+    logger.info('on options');
     var settings = event.getUserSettings().settings;
 
     switch(event.req.body.settingName) {
