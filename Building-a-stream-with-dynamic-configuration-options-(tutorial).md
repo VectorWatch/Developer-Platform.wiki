@@ -131,4 +131,4 @@ At this point you have a dynamic configuration screen for your stream. Feel free
 
 You can find the final code for this sample in the [configrable-dynamic.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/configurable-dynamic.js) file in this repository.
 
-Next up - [we'll be building a stream that updates regularly](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-regularly-(tutorial)).
+Next up - [we'll be building a stream that will have as-you-type dynamic options](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-with-an-as-you-type-field-(tutorial)).
