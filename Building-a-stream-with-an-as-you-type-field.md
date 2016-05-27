@@ -17,14 +17,13 @@ vectorWatch.on('config', function(event, response) {
 
     var country = response.createAutocomplete('Country');
     country.setHint('Select country');
-    country.setAsYouType(3);
-    country.setDynamic(true);
-
+    country.setAsYouType(3); // after 3 characters, throw the "options" event to get matching countries
+    country.setDynamic(true); // list options come from the server-side
     response.send();
 });
 ```
 
-When the "config" event was triggering, we are now creating a new Autocomplete element, and are adding it to the response object. You can see that the new list element now is set to be dynamic, and also - is set to be an "As You Type" field. What this means is that when the user types 3 or more characters in that field, the "options" event will be triggered:
+When the "config" event was triggering, we are now creating a new Autocomplete element, and are adding it to the response object. You can see that the new list element is now set to be dynamic, and also - is set to be an "As You Type" field. What this means is that when the user types 3 or more characters in that field, the "options" event will be triggered:
 
 ```js
 vectorWatch.on('options', function(event, response) {
@@ -39,109 +38,69 @@ vectorWatch.on('options', function(event, response) {
             getCountriesList(response, searchTerm);
             break;
         default:
-            logger.error('Invalid setting name: ' + settingName);
+            logger.error("Invalid setting name: " + settingName);
             response.addOption('ERROR');
             response.send();
     }
 });
 ```
 
-So now, you add the stream to a watch face (in the emulator on on your phone), you will go through a two-step wizard to choose your options.
+All that's now left is to create the `getCountriesList` function that will populate the response object:
 
-But no matter the choice, the second option will be ignored. This is because when the "subscribe" event is triggered, only the first option is taken into account.
+```js
+function getCountriesList(response, searchTerm) {
+    
+    var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(searchTerm);
+    
+    request(url, function (error, response, body) {
+        if (response.statusCode != 200) {
+            logger.info('Countries REST call error ' + response.statusCode + ' for ' + url + ' : ' + error);
+            response.addOption('ERROR');
+        }
+        
+        try {
+            var bodyObject = JSON.parse(body);
+            for (var i=0;i<bodyObject.length;i++) {
+                response.addOption(bodyObject[i]['name']);
+            }
+        } catch(err) {
+            logger.error('Malformed REST service response for ' + url + ': ' + err.message);
+            response.addOption('ERROR');
+        }
 
-To use the second option as well, you simply need to update the "subscribe" event code to something like:
+        response.send();
+    });
+}
+```
+
+You can notice that it will call and external API from restcountries.eu and populates the response object.
+
+So now, you add the stream to a watch face (in the emulator on on your phone), you will be able to use the text field to start typing a country name.
+
+But no matter the choice, your selection will be ignored. This is because when the "subscribe" event is triggered, a "malformed user setting" error is thrown.
+
+So we now need to update the "subscribe" event code to take your "Country" selection into account:
 
 ```js
 vectorWatch.on('subscribe', function(event, response) {
     // your stream was added to a watch face
-    logger.info('on subscribe');
-
-    var settings = event.getUserSettings().settings;
-    var streamText = settings['What'].name + ' ' + settings['Who'].name;
-
-    response.setValue(streamText);
-    response.send();
-});
-```
-
-Great, now we have it working. A two-step stream configuration wizard. Still, this is not what our goal was. Our goal was to have the 2nd step show values based on what the user chose in the first step. So how do we do this?
-
-When the "config" event is triggered, we now send the elements (a grid and an autocomplete field) together with their data. What we need to do instead is specify that we are talking about dynamically-populated options. Here is how to do that:
-
-```js
-vectorWatch.on('config', function(event, response) {
-    // your stream was just dragged onto a watch face
-    logger.info('on config');
-
-    var what = response.createGridList('What');
-    what.setDynamic(true);
-    what.addOption('Hello');
-    what.addOption('Bonjour');
-    what.addOption('Hola');
-
-    var who = response.createAutocomplete('Who');
-    who.setDynamic(true);
-
-    response.send();
-});
-```
-
-Have you noticed the `.setDynamic(true);` call? This is what makes a list or a grid dynamic.
-
-But now - there should be another event that is triggered to load those dynamic options based on the users' choice. That event is called "options".
-
-In our case, let's return a different list of potential elements as follows:
-
-* Hello
- * Frield
- * Vector
- * World
-* Bonjour
- * Mon Ami
- * Vector
- * Le Monde
-* Hola
- * Amigo
- * Vector
- * Mundo
-
-Here is the code you need to add in order to return the correct values:
-
-```js
-vectorWatch.on('options', function(event, response) {
-    // dynamic options for a specific setting name was requested
-    logger.info('on options');
-    var settings = event.getUserSettings().settings;
-
-    switch(event.req.body.settingName) {
-        case 'Who':
-            switch(settings['What'].name) {
-                case 'Hello':
-                    response.addOption('Friend');
-                    response.addOption('Vector');
-                    response.addOption('World');
-                    break;
-                case 'Bienvenue':
-                    response.addOption('Mon Ami');
-                    response.addOption('Vector');
-                    response.addOption('Le Monde');
-                    break;
-                case 'Hola':
-                    response.addOption('Amigo');
-                    response.addOption('Vector');
-                    response.addOption('Mundo');
-                    break;
-            }
-            break;
+    var streamText;
+    try {
+        streamText = event.getUserSettings().settings['Country'].name;
+        logger.info('on subscribe: ' + streamText);
+    } catch(err) {
+        logger.error('on subscribe - malformed user setting: ' + err.message);
+        streamText = 'ERROR';
     }
 
-    return response;
+    response.setValue(streamText);
+
+    response.send();
 });
 ```
 
-At this point you have a dynamic configuration screen for your stream. Feel free to play with it on your watch or in the emulator.
+At this point you have a dynamic configuration screen for your stream, with the options being computed dynamically based on the user's input after 2 characters were entered in the stream. Feel free to play with it on your watch or in the emulator.
 
-You can find the final code for this sample in the [configrable-dynamic.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/configurable-dynamic.js) file in this repository.
+You can find the final code for this sample in the [autocomplete.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/autocomplete.js) file in this repository.
 
 Next up - [we'll be building a stream that updates regularly](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-regularly-(tutorial)).
