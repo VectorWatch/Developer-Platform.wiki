@@ -49,15 +49,15 @@ All that's now left is to create the `getCountriesList` function that will popul
 
 ```js
 function getCountriesList(response, searchTerm) {
-    
+
     var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(searchTerm);
-    
-    request(url, function (error, response, body) {
-        if (response.statusCode != 200) {
-            logger.info('Countries REST call error ' + response.statusCode + ' for ' + url + ' : ' + error);
+
+    request(url, function (error, httpResponse, body) {
+        if (httpResponse.statusCode != 200) {
+            logger.info('Countries REST call error ' + httpResponse.statusCode + ' for ' + url + ' : ' + error);
             response.addOption('ERROR');
         }
-        
+
         try {
             var bodyObject = JSON.parse(body);
             for (var i=0;i<bodyObject.length;i++) {
