@@ -96,7 +96,7 @@ This event is triggered when a user added your stream to a watch face. It should
 
 To listen to the "config" event on your code:
 
-**[vectorWatch](#vectorwatch).on('config', function(event:[RequestConfigEvent](#requestconfigevent), response:[RequestRespondResponse](#requestconfigresponse)) {});**
+**[vectorWatch](#vectorwatch).on('config', function(event:[RequestConfigEvent](#requestconfigevent), response:[RequestConfigResponse](#requestconfigresponse)) {});**
 
 #### options
 
