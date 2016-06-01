@@ -56,7 +56,7 @@ This event is triggered when the used completed their wizard, to subscribe the c
 
 To listen to the "subscribe" event on your code:
 
-**[vectorWatch](#vectorwatch).on('subscribe', function(event:[SubscribeToStreamEvent](#subscribetostreamevent), response:[SubscribeToStreamResponse](#subscribetostreamresponse)) {});**
+**[vectorWatch](#vectorwatch).on('subscribe', function(event:[SubscribeToStreamEvent](https://github.com/VectorWatch/Developer-Platform/wiki/SubscribeUnsubscribe#subscribetostreamevent), response:[SubscribeToStreamResponse](https://github.com/VectorWatch/Developer-Platform/wiki/SubscribeUnsubscribe#subscribetostreamresponse)) {});**
 
 #### unsubscribe
 
