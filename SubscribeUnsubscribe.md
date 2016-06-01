@@ -2,7 +2,7 @@
 
 #### Public Methods and Properties
 
-**[UserSettings](https://github.com/VectorWatch/Developer-Platform/wiki/Streams-API-Reference#usersettings) event.getUserSettings().settings**
+**[UserSettings](https://github.com/VectorWatch/Developer-Platform/wiki/RequestOptions#usersettings) event.getUserSettings().settings**
 
 Object with the selections the user made in the wizard
 
