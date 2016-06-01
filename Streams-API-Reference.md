@@ -44,7 +44,7 @@ To listen to the "config" event on your code:
 
 #### options
 
-This event is triggered to get possible option names and values in a given wizard step.
+This event is triggered to get possible option names and values in a given wizard step, for dynamic lists.
 
 To listen to the "options" event on your code:
 
@@ -108,6 +108,10 @@ Creating a GridList instance:
 
 Adds new options to the current grid - to be displayed to the user as they go through the wizard.
 
+**GridList.setDynamic(state: Boolean)**
+
+The current grid list could also load its options dynamically by throwing the "options" event. This is useful for cases where list elements are different based on previous choices.
+
 ## Autocomplete
 
 Creating an Autocomplete instance:
@@ -135,6 +139,50 @@ The current Autocomplete list could also load its options dynamically by throwin
 For dynamic lists, you can set them up in such a way that once the user started typing a minimum number if characters (nChars), the "options" event will be triggered to get possible values.
 
 This can be useful if you are dealing with large lists that you want to filter as the user types.
+
+## RequestOptionsEvent
+
+#### Public Methods and Properties
+
+**event.req.body.settingName**
+
+The name of the current step name in the wizard, as defied in the "configure" event while calling response.createAutocomplete(name) or the response.createGridList(name)
+
+**UserSettings event.getUserSettings().settings**
+
+Object with the selections the user made in the wizard so far
+
+## RequestOptionsResponse
+
+#### Public Methods and Properties
+
+**response.addOption(name:String[, value:String])**
+
+Adds a new options to the current list
+
+**response.send()**
+
+Packages and sends the response back to the phone
+
+## SubscribeToStreamEvent
+
+#### Public Methods and Properties
+
+**UserSettings event.getUserSettings().settings**
+
+## SubscribeToStreamResponse
+
+#### Public Methods and Properties
+
+**response.setValue(streamText:String)**
+
+Sets the value to be displayed in the stream on the watch face
+
+**response.send()**
+
+Packages and sends the response back to the phone
+
+## UserSettings
 
 ## Logger
 
