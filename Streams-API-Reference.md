@@ -1,8 +1,8 @@
 ## process.env variables
 
-.STREAM_UID - your unique identifier for your stream. It is automatically generated and added to the Docker environment.
+`process.env.STREAM_UID` - your unique identifier for your stream. It is automatically generated and added to the Docker environment.
 
-.VECTOR_TOKEN - your developer authentication token. It is automatically generated and added to the Docker environment.
+'process.env.VECTOR_TOKEN` - your developer authentication token. It is automatically generated and added to the Docker environment.
 
 ## VectorWatch
 
@@ -16,7 +16,7 @@ var vectorWatch = new VectorWatch({
 });
 ```
 
-*Public Methods and Properties*
+**Public Methods and Properties**
 
 `[Logger](#logger)logger`
 
@@ -25,25 +25,39 @@ var vectorWatch = new VectorWatch({
 `Undefined createServer([callbackFunction:function])`
 
 ## Logger
-[vectorWatch](#vectorwatch).logger
+`[vectorWatch](#vectorwatch).logger`
 
 ## GridList
 
-[response](#onconfigresponse).createGridList(name)
+Creating a GridList instance:
+`[response](#onconfigresponse).createGridList(name:String)`
 
-.addOption(name, value)
+**Public Methods and Properties**
 
-## createAutocomplete
+`Undefined addOption(name:String, value:String)`
 
-[response](#onconfigresponse).createAutocomplete(name)
+## Autocomplete
 
-.setHint(hint)
+Creating an Autocomplete instance:
+`[response](#onconfigresponse).createAutocomplete(name:String)`
 
-.setDynamic(true|false)
+This creates a new Autocomplete step in the "Add stream to face" setup wizard. The name will be used on the phone UI as well as in the other events that will be triggered subsequently.
 
-.addOption(name, value)
+**Public Methods and Properties**
 
-.setAsYouType(nChars)
+`Undefined setHint(hint:String)`
+Sets the hint of this list - to be displayed on the phone while on the current step when adding the stream to a face.
+
+`Undefined addOption(name:String, value:String)`
+Adds new options to the current list - to be displayed to the user as they go through the wizard.
+
+`Undefined setDynamic(state: Boolean)`
+The current Autocomplete list could also load its options dynamically by throwing the "options" event. This is useful for cases where list elements are different based on previous choices or user inputs.
+
+`Undefined setAsYouType(nChars:int)`
+For dynamic lists, you can set them up in such a way that once the user started typing a minimum number if characters (nChars), the "options" event will be triggered to get possible values.
+
+This can be useful if you are dealing with large lists that you want to filter as the user types.
 
 ## OnConfigEvent
 
