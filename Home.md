@@ -46,4 +46,6 @@ The Facebook stream can update based on an event. This means that in the Develop
 
 In this section we will explain what makes a watch app, and give a high level overview of how one would go about building one.
 
+Already working on a stream? See our [API reference](https://github.com/VectorWatch/Developer-Platform/wiki/Streams-API-Reference). 
+
 Next - [Let's build our first stream](https://github.com/VectorWatch/Developer-Platform/wiki/Getting-Started-with-Vector-Watch-Streams)!
