@@ -106,6 +106,52 @@ vectorWatch.on('subscribe', function(event, response) {
 
 At this point you have a dynamic configuration screen for your stream, with the options being computed dynamically based on the user's input after 2 characters were entered in the stream. Feel free to play with it on your watch or in the emulator.
 
+If you want to complicate it a bit further, we can update it so that when the user sets up the stream, during the "subscribe" event it calls the REST web service again getting something like the currency used in that country:
+
+```js
+
+vectorWatch.on('subscribe', function(event, response) {
+    // your stream was added to a watch face
+    var streamText;
+    try {
+        getCountryCurrency(event.getUserSettings().settings['Country'].name).then(function(currency) {
+            response.setValue(currency);
+            response.send();
+        }).catch(function(e) {
+            logger.error(e);
+            response.setValue("ERROR");
+            response.send();
+        });
+
+        logger.info('on subscribe: ' + streamText);
+    } catch(err) {
+        logger.error('on subscribe - malformed user setting: ' + err.message);
+        response.setValue("ERROR");
+        response.send();
+    }
+});
+
+function getCountryCurrency(country) {
+    return new Promise(function (resolve, reject) {
+        var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(country);
+
+        request(url, function (error, httpResponse, body) {
+            if (httpResponse.statusCode != 200) {
+                reject('Countries REST call error ' + httpResponse.statusCode + ' for ' + url + ' : ' + error);
+            }
+
+            try {
+                var bodyObject = JSON.parse(body);
+                resolve(bodyObject[0]['currencies'][0]);
+            } catch(err) {
+                reject('Malformed REST service response for ' + url + ': ' + err.message);
+            }
+
+        });
+    });
+}
+```
+
 You can find the final code for this sample in the [autocomplete.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/autocomplete.js) file in this repository.
 
 Next up - [we'll be building a stream that updates regularly](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-regularly-(tutorial)).
