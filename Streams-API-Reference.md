@@ -86,6 +86,20 @@ For dynamic lists, you can set them up in such a way that once the user started 
 
 This can be useful if you are dealing with large lists that you want to filter as the user types.
 
+## VectorWatch Events
+
+Various user actions will trigger events in your code when adding or removing streams from watch faces.
+
+#### config
+
+**[vectorWatch](#vectorwatch).on('config', function(event:[RequestConfigEvent](#requestconfigevent), response:[RequestRespondEvent](#requestconfigresponse)) {});**
+
+#### options
+
+#### subscribe
+
+#### unsubscribe
+
 ## RequestConfigEvent
 
 **[vectorWatch](#vectorwatch).on('config', function(*event*, response) {});**
