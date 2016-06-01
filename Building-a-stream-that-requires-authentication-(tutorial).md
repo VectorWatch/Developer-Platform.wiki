@@ -30,6 +30,8 @@ vectorWatch.setStorageProvider(StorageProvider);
 vectorWatch.setAuthProvider(authProvider);
 ```
 
+Read more about OAuth2Provider in our [API Documentation](https://github.com/VectorWatch/Developer-Platform/wiki/AuthProvider).
+
 When downloading this stream on the emulator or on you watch, you will first be asked to log-in with your Facebook account. This is an end-user behavior and has nothing to do with the Facebook account you have used to create the app previously. That account is a Facebook Developer account.
 
 After adding the stream to a watch face, you will see that the stream text is still "Hello World!". What we need to do next is call a Facebook API that will return the user's number of Facebook friends so that we can display it in the stream text.
