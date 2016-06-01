@@ -18,7 +18,7 @@ var vectorWatch = new VectorWatch({
 
 #### Public Methods and Properties
 
-**[Logger](#logger)vectorWatch.logger**
+**[Logger](#logger) vectorWatch.logger**
 
 **Undefined vectorWatch.on(eventName:string, callbackFunctuion:function)**
 
