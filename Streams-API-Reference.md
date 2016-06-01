@@ -92,16 +92,35 @@ Various user actions will trigger events in your code when adding or removing st
 
 #### config
 
+This event is triggered when a user added your stream to a watch face. It should respond with the full list of possible steps that the user has to go through as either [Autocomplete](#autocomplete) or [GridList](#gridlist)s.
+
 To listen to the "config" event on your code:
 
-**[vectorWatch](#vectorwatch).on('config', function(event:[RequestConfigEvent](#requestconfigevent), response:[RequestRespondEvent](#requestconfigresponse)) {});**
+**[vectorWatch](#vectorwatch).on('config', function(event:[RequestConfigEvent](#requestconfigevent), response:[RequestRespondResponse](#requestconfigresponse)) {});**
 
-This event is triggered when a user added your stream to a watch face. It should respond with the full list of possible steps that the user has to go through as either [Autocomplete](#Autocomplete) or [GridList](#GridList)s.
 #### options
+
+This event is triggered to get possible option names and values in a given wizard step.
+
+To listen to the "options" event on your code:
+
+**[vectorWatch](#vectorwatch).on('options', function(event:[RequestOptionsEvent](#requestoptionsevent), response:[RequestOptionsResponse](#requestoptionsresponse)) {});**
 
 #### subscribe
 
+This event is triggered when the used completed their wizard, to subscribe the current user to your stream, while also returning the value of the stream based on their selection.
+
+To listen to the "subscribe" event on your code:
+
+**[vectorWatch](#vectorwatch).on('subscribe', function(event:[RequestSubscribeEvent](#requestsubscribeevent), response:[RequestSubscribeResponse](#requestsubscriberesponse)) {});**
+
 #### unsubscribe
+
+This event is triggered when the used removed your stream from a watch face.
+
+To listen to the "unsubscribe" event on your code:
+
+**[vectorWatch](#vectorwatch).on('unsubscribe', function(event:[RequestUnsubscribeEvent](#requestunsubscribeevent), response:[RequestUnsubscribeResponse](#requestunsubscriberesponse)) {});**
 
 ## RequestConfigEvent
 
