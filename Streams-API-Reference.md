@@ -50,7 +50,7 @@ Logs the message, outputs to the browser's console if running in the browser / w
 
 Creating a GridList instance:
 
-**[response](#onconfigresponse).createGridList(name:String)**
+**[response](#requestconfigresponse).createGridList(name:String)**
 
 #### Public Methods and Properties
 
@@ -62,7 +62,7 @@ Adds new options to the current grid - to be displayed to the user as they go th
 
 Creating an Autocomplete instance:
 
-**[response](#onconfigresponse).createAutocomplete(name:String)**
+**[response](#requestconfigresponse).createAutocomplete(name:String)**
 
 This creates a new Autocomplete step in the "Add stream to face" setup wizard. The name will be used on the phone UI as well as in the other events that will be triggered subsequently.
 
@@ -86,15 +86,21 @@ For dynamic lists, you can set them up in such a way that once the user started 
 
 This can be useful if you are dealing with large lists that you want to filter as the user types.
 
-## OnConfigEvent
+## RequestConfigEvent
 
 **[vectorWatch](#vectorwatch).on('config', function(*event*, response) {});**
 
-### OnConfigResponse
+#### Public Methods and Properties
 
-The OnConfigResponse will be passed as an argument to the "config" event callback:
+*Promise event.getAuthTokensAsync()*
 
-**[vectorWatch](#vectorwatch).on('config', function(event, _response*_) {})**
+Asynchronously gets the current user's authentication token, assuming a stream that requires authentication when being downloaded.
+
+### RequestConfigResponse
+
+The RequestConfigResponse will be passed as an argument to the "config" event callback:
+
+**[vectorWatch](#vectorwatch).on('config', function(event, *response*) {})**
 
 #### Public Methods and Properties
 
