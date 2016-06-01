@@ -32,7 +32,9 @@ Once everything is defined, call the "createServer" function to execute your str
 
 **vectorWatch.pushStreamValue(channelLabel, streamText:String)**
 
-Can be called to push stream text updates to all the users that subscribed to your stream. See the [Building a stream that updates regularly](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-regularly-(tutorial)) tutorial for details. 
+Can be called to push stream text updates to all the users that subscribed to your stream. See the [Building a stream that updates regularly](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-regularly-(tutorial)) tutorial for details.
+
+**vectorWatch.setStorageProvider(storageProvider:[StorageProvider](https://github.com/VectorWatch/Developer-Platform/wiki/StorageProvider));**
 
 ## VectorWatch Events
 
