@@ -38,6 +38,10 @@ Can be called to push stream text updates to all the users that subscribed to yo
 
 Sets the storage provider
 
+**vectorWatch.setAuthProvider(authProvider:[OAuth2Provider](https://github.com/VectorWatch/Developer-Platform/wiki/AuthProvider))**
+
+Sets the authentication providers - for streams that require users to log-in into a 3rd party service to be used
+
 ## VectorWatch Events
 
 Various user actions will trigger events in your code when adding or removing streams from watch faces.
