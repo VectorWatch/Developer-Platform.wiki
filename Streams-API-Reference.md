@@ -92,8 +92,11 @@ Various user actions will trigger events in your code when adding or removing st
 
 #### config
 
+To listen to the "config" event on your code:
+
 **[vectorWatch](#vectorwatch).on('config', function(event:[RequestConfigEvent](#requestconfigevent), response:[RequestRespondEvent](#requestconfigresponse)) {});**
 
+This event is triggered when a user added your stream to a watch face. It should respond with the full list of possible steps that the user has to go through as either [Autocomplete](#Autocomplete) or [GridList](#GridList)s.
 #### options
 
 #### subscribe
