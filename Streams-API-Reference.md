@@ -186,6 +186,8 @@ Packages and sends the response back to the phone
 
 ## UserSettings
 
+Key-value object with the selections that the user made.
+
 ## Logger
 
 **[vectorWatch](#vectorwatch).logger**
