@@ -40,7 +40,7 @@ This event is triggered when a user added your stream to a watch face. It should
 
 To listen to the "config" event on your code:
 
-**[vectorWatch](#vectorwatch).on('config', function(event:[RequestConfigEvent](#requestconfigevent), response:[RequestConfigResponse](#requestconfigresponse)) {});**
+**[vectorWatch](#vectorwatch).on('config', function(event:[RequestConfigEvent](https://github.com/VectorWatch/Developer-Platform/wiki/RequestConfig#requestconfigevent), response:[RequestConfigResponse](https://github.com/VectorWatch/Developer-Platform/wiki/RequestConfig#requestconfigresponse)) {});**
 
 #### options
 
@@ -66,41 +66,11 @@ To listen to the "unsubscribe" event on your code:
 
 **[vectorWatch](#vectorwatch).on('unsubscribe', function(event:[RequestUnsubscribeEvent](#requestunsubscribeevent), response:[RequestUnsubscribeResponse](#requestunsubscriberesponse)) {});**
 
-## RequestConfigEvent
-
-**[vectorWatch](#vectorwatch).on('config', function(*event*, response) {});**
-
-#### Public Methods and Properties
-
-*Promise event.getAuthTokensAsync()*
-
-Asynchronously gets the current user's authentication token, assuming a stream that requires authentication when being downloaded.
-
-### RequestConfigResponse
-
-The RequestConfigResponse will be passed as an argument to the "config" event callback:
-
-**[vectorWatch](#vectorwatch).on('config', function(event, *response*) {})**
-
-#### Public Methods and Properties
-
-**[Autocomplete](#autocomplete) response.createAutocomplete(name::String)**
-
-Adds a new Autocomplete steps in the stream add-to-face wizard.
-
-**[GridList](#gridlist) response.createGridList(name::String)**
-
-Adds a new GridList steps in the stream add-to-face wizard.
-
-**response.send()**
-
-Once all the steps were added to the wizard, packages and sends the response back to the phone.
-
 ## GridList
 
 Creating a GridList instance:
 
-**[response](#requestconfigresponse).createGridList(name:String)**
+**[response](https://github.com/VectorWatch/Developer-Platform/wiki/RequestConfig#requestconfigresponse).createGridList(name:String)**
 
 #### Public Methods and Properties
 
@@ -116,7 +86,7 @@ The current grid list could also load its options dynamically by throwing the "o
 
 Creating an Autocomplete instance:
 
-**[response](#requestconfigresponse).createAutocomplete(name:String)**
+**[response](https://github.com/VectorWatch/Developer-Platform/wiki/RequestConfig#requestconfigresponse).createAutocomplete(name:String)**
 
 This creates a new Autocomplete step in the "Add stream to face" setup wizard. The name will be used on the phone UI as well as in the other events that will be triggered subsequently.
 
