@@ -1,9 +1,31 @@
 ## process.env variables
 
+.STREAM_UID - your unique identifier for your stream. It is automatically generated and added to the Docker environment.
+
+.VECTOR_TOKEN - your developer authentication token. It is automatically generated and added to the Docker environment.
+
 ## VectorWatch
 
+All streams should use the VectorWatch module and instantiate it to make sure it runs properly:
+
+```js
+var VectorWatch = require('vectorwatch-browser');
+var vectorWatch = new VectorWatch({
+    streamUID: process.env.STREAM_UID,
+    token: process.env.VECTOR_TOKEN
+});
+```
+
+*Public Methods and Properties*
+
+`[Logger](#logger)logger`
+
+`Undefined on(eventName:string, callbackFunctuion:function)`
+
+`Undefined createServer([callbackFunction:function])`
+
 ## Logger
-VectorWatch.logger
+[vectorWatch](#vectorwatch).logger
 
 ## GridList
 
