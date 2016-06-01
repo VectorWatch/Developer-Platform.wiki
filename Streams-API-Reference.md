@@ -66,14 +66,6 @@ To listen to the "unsubscribe" event on your code:
 
 **[vectorWatch](#vectorwatch).on('unsubscribe', function(event:[RequestUnsubscribeEvent](#requestunsubscribeevent), response:[RequestUnsubscribeResponse](#requestunsubscriberesponse)) {});**
 
-## UserSettings
-
-#### Public Methods and Properties
-
-**UserSettings.settings**
-
-Key-value object with the selections that the user made.
-
 ## Logger
 
 **[vectorWatch](#vectorwatch).logger**
