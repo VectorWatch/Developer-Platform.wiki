@@ -30,6 +30,10 @@ Used to define callbacks for various events like "config", "options", "subscribe
 
 Once everything is defined, call the "createServer" function to execute your stream code and wait for events to be triggered.
 
+**vectorWatch.pushStreamValue(channelLabel, streamText:String)**
+
+Can be called to push stream text updates to all the users that subscribed to your stream. See the [Building a stream that updates regularly](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-regularly-(tutorial)) tutorial for details. 
+
 ## VectorWatch Events
 
 Various user actions will trigger events in your code when adding or removing streams from watch faces.
