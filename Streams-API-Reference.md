@@ -1,8 +1,8 @@
 ## process.env variables
 
-`process.env.STREAM_UID` - your unique identifier for your stream. It is automatically generated and added to the Docker environment.
+**process.env.STREAM_UID** - your unique identifier for your stream. It is automatically generated and added to the Docker environment.
 
-`process.env.VECTOR_TOKEN` - your developer authentication token. It is automatically generated and added to the Docker environment.
+**process.env.VECTOR_TOKEN** - your developer authentication token. It is automatically generated and added to the Docker environment.
 
 ## VectorWatch
 
@@ -18,11 +18,11 @@ var vectorWatch = new VectorWatch({
 
 #### Public Methods and Properties
 
-**[Logger](#logger)logger**
+**[Logger](#logger)vectorWatch.logger**
 
-**Undefined on(eventName:string, callbackFunctuion:function)**
+**Undefined vectorWatch.on(eventName:string, callbackFunctuion:function)**
 
-**Undefined createServer([callbackFunction:function])**
+**Undefined vectorWatch.createServer([callbackFunction:function])**
 
 ## Logger
 
