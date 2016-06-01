@@ -27,6 +27,8 @@ vectorWatch.on('config', function(event, response) {
 });
 ```
 
+See more about the "config" events in our [API documentation](https://github.com/VectorWatch/Developer-Platform/wiki/Streams-API-Reference#vectorwatch-events).
+
 So now, you add the stream to a watch face (in the emulator on on your phone), you will be asked to choose one of the options defined above before the stream gets added to the watch face.
 
 But no matter the choice, the same "Hello World!" text will show up on the watch face. This is because when the "subscribe" event is triggered, the previous user selection is ignored.
@@ -50,6 +52,8 @@ vectorWatch.on('subscribe', function(event, response) {
     response.send();
 });
 ```
+
+See more about the "subscribe" events in our [API documentation](https://github.com/VectorWatch/Developer-Platform/wiki/Streams-API-Reference#vectorwatch-events).
 
 At this point you can also `logger.info(event.getUserSettings());` to get a better understanding of what you can work with.
 
