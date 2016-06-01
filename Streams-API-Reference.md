@@ -94,7 +94,7 @@ This can be useful if you are dealing with large lists that you want to filter a
 
 The OnConfigResponse will be passed as an argument to the "config" event callback:
 
-**[vectorWatch](#vectorwatch).on('config', function(event, *response*) {})**
+**[vectorWatch](#vectorwatch).on('config', function(event, _response*_) {})**
 
 #### Public Methods and Properties
 
