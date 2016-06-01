@@ -1,6 +1,6 @@
 ## RequestConfigEvent
 
-**[vectorWatch](#vectorwatch).on('config', function(*event*, response) {});**
+**[vectorWatch](https://github.com/VectorWatch/Developer-Platform/wiki/Streams-API-Reference#vectorwatch).on('config', function(*event*, response) {});**
 
 #### Public Methods and Properties
 
@@ -12,15 +12,15 @@ Asynchronously gets the current user's authentication token, assuming a stream t
 
 The RequestConfigResponse will be passed as an argument to the "config" event callback:
 
-**[vectorWatch](#vectorwatch).on('config', function(event, *response*) {})**
+**[vectorWatch](https://github.com/VectorWatch/Developer-Platform/wiki/Streams-API-Reference#vectorwatch).on('config', function(event, *response*) {})**
 
 #### Public Methods and Properties
 
-**[Autocomplete](#autocomplete) response.createAutocomplete(name::String)**
+**[Autocomplete](https://github.com/VectorWatch/Developer-Platform/wiki/Lists#autocomplete) response.createAutocomplete(name::String)**
 
 Adds a new Autocomplete steps in the stream add-to-face wizard.
 
-**[GridList](#gridlist) response.createGridList(name::String)**
+**[GridList](https://github.com/VectorWatch/Developer-Platform/wiki/Lists#gridlist) response.createGridList(name::String)**
 
 Adds a new GridList steps in the stream add-to-face wizard.
 
