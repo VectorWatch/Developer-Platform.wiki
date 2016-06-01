@@ -35,7 +35,16 @@ vectorWatch.on('options', function(event, response) {
 
     switch(settingName) {
         case 'Country':
-            getCountriesList(response, searchTerm);
+            getCountriesList(searchTerm).then(function(countries) {
+                for (var i=0;i<countries.length;i++) {
+                    response.addOption(countries[i]['name']);
+                }
+                response.send();
+            }).catch(function(e) {
+                logger.error(e);
+                response.addOption("ERROR");
+                response.send();
+            });
             break;
         default:
             logger.error("Invalid setting name: " + settingName);
@@ -48,27 +57,23 @@ vectorWatch.on('options', function(event, response) {
 All that's now left is to create the `getCountriesList` function that will populate the response object:
 
 ```js
-function getCountriesList(response, searchTerm) {
+function getCountriesList(searchTerm) {
+    return new Promise(function (resolve, reject) {
+        var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(searchTerm);
 
-    var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(searchTerm);
-
-    request(url, function (error, httpResponse, body) {
-        if (httpResponse.statusCode != 200) {
-            logger.info('Countries REST call error ' + httpResponse.statusCode + ' for ' + url + ' : ' + error);
-            response.addOption('ERROR');
-        }
-
-        try {
-            var bodyObject = JSON.parse(body);
-            for (var i=0;i<bodyObject.length;i++) {
-                response.addOption(bodyObject[i]['name']);
+        request(url, function (error, httpResponse, body) {
+            if (httpResponse.statusCode != 200) {
+                reject('Countries REST call error ' + httpResponse.statusCode + ' for ' + url + ' : ' + error);
             }
-        } catch(err) {
-            logger.error('Malformed REST service response for ' + url + ': ' + err.message);
-            response.addOption('ERROR');
-        }
 
-        response.send();
+            try {
+                var bodyObject = JSON.parse(body);
+                resolve(bodyObject);
+            } catch(err) {
+                reject('Malformed REST service response for ' + url + ': ' + err.message);
+            }
+
+        });
     });
 }
 ```
