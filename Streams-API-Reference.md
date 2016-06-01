@@ -20,13 +20,31 @@ var vectorWatch = new VectorWatch({
 
 **[Logger](#logger) vectorWatch.logger**
 
-**vectorWatch.on(eventName:string, callbackFunctuion:function)**
+Used to log traces, warning or errors. 
+
+**vectorWatch.on(eventName:string, callbackFunction:function)**
+
+Used to define callbacks for various events like "config", "options", "subscribe" and "unsubscribe".
 
 **vectorWatch.createServer([callbackFunction:function])**
+
+Once everything is defined, call the "createServer" function to execute your stream code and wait for events to be triggered.
 
 ## Logger
 
 **[vectorWatch](#vectorwatch).logger**
+
+The output will be captured by the Vector Cloud platform and made available to the developers for debugging purposes.
+
+#### Public Methods and Properties
+
+**Logger.info(message:String)**
+
+Logs the message, outputs to the browser's console if running in the browser / will be discarded when running in production (in a docker).
+
+**Logger.error(message:String)**
+
+Logs the message, outputs to the browser's console if running in the browser / will be logged and made available to the developer when running in production (in a docker).
 
 ## GridList
 
@@ -38,11 +56,13 @@ Creating a GridList instance:
 
 **GridList.addOption(name:String, value:String)**
 
+Adds new options to the current grid - to be displayed to the user as they go through the wizard.
+
 ## Autocomplete
 
 Creating an Autocomplete instance:
 
-*[response](#onconfigresponse).createAutocomplete(name:String)*
+**[response](#onconfigresponse).createAutocomplete(name:String)**
 
 This creates a new Autocomplete step in the "Add stream to face" setup wizard. The name will be used on the phone UI as well as in the other events that will be triggered subsequently.
 
@@ -68,14 +88,24 @@ This can be useful if you are dealing with large lists that you want to filter a
 
 ## OnConfigEvent
 
-[vectorWatch](#vectorwatch).on('config', function(*event*, response) {})
+**[vectorWatch](#vectorwatch).on('config', function(*event*, response) {});**
 
 ### OnConfigResponse
 
-[vectorWatch](#vectorwatch).on('config', function(event, *response*) {})
+The OnConfigResponse will be passed as an argument to the "config" event callback:
+
+**[vectorWatch](#vectorwatch).on('config', function(event, *response*) {})**
+
+#### Public Methods and Properties
 
 **[Autocomplete](#autocomplete) response.createAutocomplete(name::String)**
 
+Adds a new Autocomplete steps in the stream add-to-face wizard.
+
 **[GridList](#gridlist) response.createGridList(name::String)**
 
+Adds a new GridList steps in the stream add-to-face wizard.
+
 **response.send()**
+
+Once all the steps were added to the wizard, packages and sends the response back to the phone.
