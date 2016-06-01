@@ -16,36 +16,37 @@ var vectorWatch = new VectorWatch({
 });
 ```
 
-**Public Methods and Properties**
+#### Public Methods and Properties
 
-`[Logger](#logger)logger`
+**[Logger](#logger)logger**
 
-`Undefined on(eventName:string, callbackFunctuion:function)`
+**Undefined on(eventName:string, callbackFunctuion:function)**
 
-`Undefined createServer([callbackFunction:function])`
+**Undefined createServer([callbackFunction:function])**
 
 ## Logger
-`[vectorWatch](#vectorwatch).logger`
+
+**[vectorWatch](#vectorwatch).logger**
 
 ## GridList
 
 Creating a GridList instance:
-`[response](#onconfigresponse).createGridList(name:String)`
+**[response](#onconfigresponse).createGridList(name:String)**
 
-**Public Methods and Properties**
+#### Public Methods and Properties
 
-`Undefined addOption(name:String, value:String)`
+**Undefined addOption(name:String, value:String)**
 
 ## Autocomplete
 
 Creating an Autocomplete instance:
-`[response](#onconfigresponse).createAutocomplete(name:String)`
+*[response](#onconfigresponse).createAutocomplete(name:String)*
 
 This creates a new Autocomplete step in the "Add stream to face" setup wizard. The name will be used on the phone UI as well as in the other events that will be triggered subsequently.
 
-**Public Methods and Properties**
+#### Public Methods and Properties
 
-`Undefined setHint(hint:String)`
+**Undefined setHint(hint:String)**
 Sets the hint of this list - to be displayed on the phone while on the current step when adding the stream to a face.
 
 `Undefined addOption(name:String, value:String)`
