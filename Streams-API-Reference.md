@@ -148,7 +148,7 @@ This can be useful if you are dealing with large lists that you want to filter a
 
 The name of the current step name in the wizard, as defied in the "configure" event while calling response.createAutocomplete(name) or the response.createGridList(name)
 
-**UserSettings event.getUserSettings().settings**
+**[UserSettings](#usersettings) event.getUserSettings()**
 
 Object with the selections the user made in the wizard so far
 
@@ -168,7 +168,7 @@ Packages and sends the response back to the phone
 
 #### Public Methods and Properties
 
-**UserSettings event.getUserSettings().settings**
+**[UserSettings](#usersettings) event.getUserSettings().settings**
 
 Object with the selections the user made in the wizard
 
@@ -185,6 +185,10 @@ Sets the value to be displayed in the stream on the watch face
 Packages and sends the response back to the phone
 
 ## UserSettings
+
+#### Public Methods and Properties
+
+*UserSettings.settings*
 
 Key-value object with the selections that the user made.
 
