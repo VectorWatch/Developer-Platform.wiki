@@ -48,7 +48,7 @@ This event is triggered to get possible option names and values in a given wizar
 
 To listen to the "options" event on your code:
 
-**[vectorWatch](#vectorwatch).on('options', function(event:[RequestOptionsEvent](#requestoptionsevent), response:[RequestOptionsResponse](#requestoptionsresponse)) {});**
+**[vectorWatch](#vectorwatch).on('options', function(event:[RequestOptionsEvent](https://github.com/VectorWatch/Developer-Platform/wiki/RequestOptions#requestoptionsevent), response:[RequestOptionsResponse](https://github.com/VectorWatch/Developer-Platform/wiki/RequestOptions#requestoptionsresponse)) {});**
 
 #### subscribe
 
@@ -65,26 +65,6 @@ This event is triggered when the used removed your stream from a watch face.
 To listen to the "unsubscribe" event on your code:
 
 **[vectorWatch](#vectorwatch).on('unsubscribe', function(event:[RequestUnsubscribeEvent](#requestunsubscribeevent), response:[RequestUnsubscribeResponse](#requestunsubscriberesponse)) {});**
-
-## SubscribeToStreamEvent
-
-#### Public Methods and Properties
-
-**[UserSettings](#usersettings) event.getUserSettings().settings**
-
-Object with the selections the user made in the wizard
-
-## SubscribeToStreamResponse
-
-#### Public Methods and Properties
-
-**response.setValue(streamText:String)**
-
-Sets the value to be displayed in the stream on the watch face
-
-**response.send()**
-
-Packages and sends the response back to the phone
 
 ## UserSettings
 
