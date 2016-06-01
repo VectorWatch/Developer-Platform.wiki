@@ -170,6 +170,8 @@ Packages and sends the response back to the phone
 
 **UserSettings event.getUserSettings().settings**
 
+Object with the selections the user made in the wizard
+
 ## SubscribeToStreamResponse
 
 #### Public Methods and Properties
