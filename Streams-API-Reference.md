@@ -76,6 +76,6 @@ This can be useful if you are dealing with large lists that you want to filter a
 
 **[Autocomplete](#autocomplete) response.createAutocomplete(name::String)**
 
-**[GridList](#autocomplete) response.createGridList(name::String)**
+**[GridList](#gridlist) response.createGridList(name::String)**
 
 **response.send()**
