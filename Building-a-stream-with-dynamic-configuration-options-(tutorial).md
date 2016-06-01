@@ -33,6 +33,8 @@ vectorWatch.on('config', function(event, response) {
 });
 ```
 
+See more about the types of steps (GridList or Autocomplete) in our [API documentation](https://github.com/VectorWatch/Developer-Platform/wiki/Lists).
+
 So now, you add the stream to a watch face (in the emulator on on your phone), you will go through a two-step wizard to choose your options.
 
 But no matter the choice, the second option will be ignored. This is because when the "subscribe" event is triggered, only the first option is taken into account.
