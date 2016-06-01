@@ -188,7 +188,7 @@ Packages and sends the response back to the phone
 
 #### Public Methods and Properties
 
-*UserSettings.settings*
+**UserSettings.settings**
 
 Key-value object with the selections that the user made.
 
