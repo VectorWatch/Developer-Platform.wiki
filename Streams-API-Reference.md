@@ -27,20 +27,16 @@ addOption(name, value)
 
 setAsYouType(nChars)
 
-## On Config
-
-vectorWatch.on('config', function(event, response) {})
-
-### Event
+## OnConfigEvent
 
 vectorWatch.on('config', function(*event*, response) {})
 
-### Response
+### OnConfigResponse
 
 vectorWatch.on('config', function(event, *response*) {})
 
-createAutocomplete(name)
+.createAutocomplete(name)
 
-createGridList(name)
+.createGridList(name)
 
-send()
+.send()
