@@ -7,33 +7,29 @@ VectorWatch.logger
 
 ## GridList
 
-response.createGridList(name)
+[response](#onconfigresponse).createGridList(name)
 
-### Public methods
-
-addOption(name, value)
+.addOption(name, value)
 
 ## createAutocomplete
 
-response.createAutocomplete(name)
+[response](#onconfigresponse).createAutocomplete(name)
 
-### Public methods
+.setHint(hint)
 
-setHint
+.setDynamic(true|false)
 
-setDynamic
+.addOption(name, value)
 
-addOption(name, value)
-
-setAsYouType(nChars)
+.setAsYouType(nChars)
 
 ## OnConfigEvent
 
-vectorWatch.on('config', function(*event*, response) {})
+[vectorWatch](#vectorwatch).on('config', function(*event*, response) {})
 
 ### OnConfigResponse
 
-vectorWatch.on('config', function(event, *response*) {})
+[vectorWatch](#vectorwatch).on('config', function(event, *response*) {})
 
 .createAutocomplete(name)
 
