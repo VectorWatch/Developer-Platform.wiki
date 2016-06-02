@@ -68,7 +68,7 @@ This event is triggered when the used completed their wizard, to subscribe the c
 
 To listen to the "subscribe" event on your code:
 
-**[vectorWatch](#vectorwatch).on('subscribe', function(event:[SubscribeToStreamEvent](https://github.com/VectorWatch/Developer-Platform/wiki/RequestOptions#subscribetostreamevent), response:[SubscribeToStreamResponse](https://github.com/VectorWatch/Developer-Platform/wiki/RequestOptions#subscribetostreamresponse)) {});**
+**[vectorWatch](#vectorwatch).on('subscribe', function(event:[SubscribeToStreamEvent](https://github.com/VectorWatch/Developer-Platform/wiki/RequestSubscribe#subscribetostreamevent), response:[SubscribeToStreamResponse](https://github.com/VectorWatch/Developer-Platform/wiki/RequestSubscribe#subscribetostreamresponse)) {});**
 
 #### unsubscribe
 
@@ -76,7 +76,7 @@ This event is triggered when the used removed your stream from a watch face.
 
 To listen to the "unsubscribe" event on your code:
 
-**[vectorWatch](#vectorwatch).on('unsubscribe', function(event:[RequestUnsubscribeEvent](#requestunsubscribeevent), response:[RequestUnsubscribeResponse](#requestunsubscriberesponse)) {});**
+**[vectorWatch](#vectorwatch).on('unsubscribe', function(event:[RequestUnsubscribeEvent](https://github.com/VectorWatch/Developer-Platform/wiki/RequestSubscribe#requestunsubscribeevent), response:[RequestUnsubscribeResponse](https://github.com/VectorWatch/Developer-Platform/wiki/RequestSubscribe#requestunsubscriberesponse)) {});**
 
 #### webhook
 
@@ -86,7 +86,7 @@ This event is triggered when a 3rd party services calls your webhook.
 
 To listen to the "webhook" event on your code:
 
-**[vectorWatch](#vectorwatch).on('webhook', function(event:[RequestWebhookEvent](#requestwebhookevent), response:[RequestWebhookResponse](#requestwebhookresponse)) {});**
+**[vectorWatch](#vectorwatch).on('webhook', function(event:[RequestWebhookEvent](https://github.com/VectorWatch/Developer-Platform/wiki/RequestWebhook#requestwebhookevent), response:[RequestWebhookResponse](https://github.com/VectorWatch/Developer-Platform/wiki/RequestWebhook#requestwebhookresponse)) {});**
 ## Logger
 
 **[vectorWatch](#vectorwatch).logger**
