@@ -14,6 +14,4 @@ new OAuth2Provider (StorageProvider, {
 
 #### Public Methods and Properties
 
-**authProvider.get(url, access_token, function (err, data) {});**
-
-Performs a secure call (using the auth token) to the 3rd party service, usually to get some specific user information based on the previously generated token 
+N/A
