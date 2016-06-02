@@ -18,15 +18,16 @@ Since this box is now checked, we need to register a auth provider with Vector W
 var OAuth2Provider = require('vectorwatch-authprovider-oauth2');
 var StorageProvider = require('vectorwatch-storageprovider');
 
+var storageProvider = new StorageProvider();
+vectorWatch.setStorageProvider(storageProvider);
+
 var authProvider = new OAuth2Provider (StorageProvider, {
-    clientId: ***, // your App Id
-    clientSecret: ***, // your App Secret
+    clientId: '***', // your App Id
+    clientSecret: '***', // your App Secret
 
     accessTokenUrl: 'https://graph.facebook.com/oauth/access_token',
     authorizeUrl: 'https://www.facebook.com/dialog/oauth?response_type=code&scope=user_events,user_posts'
 });
-
-vectorWatch.setStorageProvider(StorageProvider);
 vectorWatch.setAuthProvider(authProvider);
 ```
 
