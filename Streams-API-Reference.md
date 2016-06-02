@@ -78,6 +78,15 @@ To listen to the "unsubscribe" event on your code:
 
 **[vectorWatch](#vectorwatch).on('unsubscribe', function(event:[RequestUnsubscribeEvent](#requestunsubscribeevent), response:[RequestUnsubscribeResponse](#requestunsubscriberesponse)) {});**
 
+#### webhook
+
+The Vector Cloud Platform implements webhooks, thus enabling a way for 3rd party services to call your stream that can then update the subscribed users.
+
+This event is triggered when a 3rd party services calls your webhook.
+
+To listen to the "webhook" event on your code:
+
+**[vectorWatch](#vectorwatch).on('webhook', function(event:[RequestWebhookEvent](#requestwebhookevent), response:[RequestWebhookResponse](#requestwebhookresponse)) {});**
 ## Logger
 
 **[vectorWatch](#vectorwatch).logger**
