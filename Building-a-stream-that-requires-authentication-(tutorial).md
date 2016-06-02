@@ -31,7 +31,7 @@ var authProvider = new OAuth2Provider (StorageProvider, {
 vectorWatch.setAuthProvider(authProvider);
 ```
 
-Make sure that you replace the clientID and the clientSecret with the values you got when creating the Facebook App.
+Make sure that you replace the clientID (App ID) and the clientSecret (App Secret) with the values you got when creating the Facebook App.
 
 Read more about OAuth2Provider in our [API Documentation](https://github.com/VectorWatch/Developer-Platform/wiki/AuthProvider).
 
@@ -44,22 +44,25 @@ vectorWatch.on('subscribe', function(event, response) {
     // your stream was added to a watch face
     logger.info('on subscribe');
 
-    var settings = event.getUserSettings().settings;
-
     event.getAuthTokensAsync().then(function(authTokens) {
         if (!authTokens) {
             response.sendInvalidAuthTokens();
         }
 
-        var url = "https://graph.facebook.com/v2.6/me/?fields=id%2Cname";
+        var options = {
+            url: 'https://graph.facebook.com/v2.6/me/?fields=id%2Cname',
+            headers: {
+                'Authorization': 'OAuth ' + authTokens.access_token
+            }
+        };
 
-        authProvider.get(url, authTokens.access_token, function (err, data) {
+        request(options, function(err, httpResponse, data) {
             if (err) {
                 response.setValue("ERROR");
                 logger.error(err);
             } else {
                 try {
-                    var data = JSON.parse(data);
+                    data = JSON.parse(data);
                     response.setValue(data['name']);
                 } catch (err) {
                     response.setValue("ERROR");
@@ -68,6 +71,7 @@ vectorWatch.on('subscribe', function(event, response) {
             }
             response.send();
         });
+
     });
 });
 ```
