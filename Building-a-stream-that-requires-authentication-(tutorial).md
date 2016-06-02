@@ -31,6 +31,8 @@ var authProvider = new OAuth2Provider (StorageProvider, {
 vectorWatch.setAuthProvider(authProvider);
 ```
 
+Make sure that you replace the clientID and the clientSecret with the values you got when creating the Facebook App.
+
 Read more about OAuth2Provider in our [API Documentation](https://github.com/VectorWatch/Developer-Platform/wiki/AuthProvider).
 
 When downloading this stream on the emulator or on you watch, you will first be asked to log-in with your Facebook account. This is an end-user behavior and has nothing to do with the Facebook account you have used to create the app previously. That account is a Facebook Developer account.
