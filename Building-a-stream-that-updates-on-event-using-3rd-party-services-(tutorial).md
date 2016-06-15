@@ -54,14 +54,19 @@ var storageProvider = new StorageProvider();
 vectorWatch.setStorageProvider(storageProvider);
 ```
 
+To test the stream, you'll have to do the following:
 
-..............
+First - make sure that the stream is running in your browser. The "Run" button should have a green icon next to it. Then, add the stream to your watch face using the emulator.
+ 
+Next, access the webhook URL with a "msg" GET parameter:
 
-..............
+https:// endpoint.vector.watch/VectorCloud/rest/v1/stream/***12345678901234567890***/webhook?msg=Hello
 
-..............
+(please remember to change the stream UUID with yours)
 
-You should be set now. Try testing the stream in the emulator on your watch. 
+At this point, you should see the "Hello" message being displayed on the emulator, which means that the webhook call resulted in the stream to change values.
+
+You should be set now. Try testing the stream some more in the emulator on your watch. 
 
 You can find the final code for this sample in the [webhooks.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/webhooks.js) file in this repository.
 
