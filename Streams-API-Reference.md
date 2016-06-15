@@ -19,23 +19,23 @@ var vectorWatch = new VectorWatch();
 
 Used to log traces, warning or errors. 
 
-**vectorWatch.on(eventName:string, callbackFunction:function)**
+**vectorWatch.on(eventName:string, callbackFunction:function);**
 
 Used to define callbacks for various events like "config", "options", "subscribe" and "unsubscribe".
 
-**vectorWatch.createServer([callbackFunction:function])**
+**vectorWatch.createServer([callbackFunction:function]);**
 
 Once everything is defined, call the "createServer" function to execute your stream code and wait for events to be triggered.
 
-**vectorWatch.pushStreamValue(channelLabel, streamText:String)**
+**vectorWatch.pushStreamValue(channelLabel, streamText:String);**
 
 Can be called to push stream text updates to all the users that subscribed to your stream. See the [Building a stream that updates regularly](https://github.com/VectorWatch/Developer-Platform/wiki/Building-a-stream-that-updates-regularly-(tutorial)) tutorial for details.
 
-**vectorWatch.setStorageProvider(storageProvider:[StorageProvider](https://github.com/VectorWatch/Developer-Platform/wiki/StorageProvider))**
+**vectorWatch.setStorageProvider(storageProvider:[StorageProvider](https://github.com/VectorWatch/Developer-Platform/wiki/StorageProvider));**
 
 Sets the storage provider
 
-**vectorWatch.setAuthProvider(authProvider:[OAuth2Provider](https://github.com/VectorWatch/Developer-Platform/wiki/AuthProvider))**
+**vectorWatch.setAuthProvider(authProvider:[OAuth2Provider](https://github.com/VectorWatch/Developer-Platform/wiki/AuthProvider));**
 
 Sets the authentication providers - for streams that require users to log-in into a 3rd party service to be used
 
