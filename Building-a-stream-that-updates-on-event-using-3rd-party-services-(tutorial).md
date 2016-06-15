@@ -13,6 +13,14 @@ Each stream exposes a specific URL that you can use as a webhook. The URL contai
 
 https:// developer.vectorwatch.com/plaform/#/developer/stream/**12345678901234567890**/0
 
+(in this case, the stream UUID would be **12345678901234567890**)
+
+The URL that you would then use as the WebHook URL has the following format:
+
+https://endpoint.vector.watch/VectorCloud/rest/v1/stream/**12345678901234567890**/webhook
+
+When this URL is called, the "webhooks" event is thrown in your code. You'll nee to write the proper code to catch this event, followed by an eventual push to some or all the users that are subscribed:
+
 ```js
 vectorWatch.on('webhook', function (event, response) {
     logger.info('Webhook!');
@@ -37,6 +45,16 @@ function pushUpdate(streamText) {
     });
 }
 ```
+
+As you can see, we are using the Vector Watch storageProvider to be able to cycle through the users that subscribed to this stream, so make sure you add it at the top of your stream:
+
+```js
+var StorageProvider = require('vectorwatch-storageprovider');
+var storageProvider = new StorageProvider();
+vectorWatch.setStorageProvider(storageProvider);
+```
+
+
 ..............
 
 ..............
