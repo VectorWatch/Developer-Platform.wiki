@@ -15,7 +15,7 @@ var vectorWatch = new VectorWatch();
 
 #### Public Methods and Properties
 
-**[Logger](#logger) vectorWatch.logger**
+**[Logger](#logger) vectorWatch.logger;**
 
 Used to log traces, warning or errors. 
 
