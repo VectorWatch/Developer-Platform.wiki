@@ -11,7 +11,7 @@ In the Hello World stream we built a stream that was showing a basic "Hello Worl
 
 Each stream exposes a specific URL that you can use as a webhook. The URL contains the stream UUID, that you can get from the stream editing URL:
 
-https://developer.vectorwatch.com/plaform/#/developer/stream/**12345678901234567890**/0
+https:// developer.vectorwatch.com/plaform/#/developer/stream/**12345678901234567890**/0
 
 ```js
 vectorWatch.on('webhook', function (event, response) {
