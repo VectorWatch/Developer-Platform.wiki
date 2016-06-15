@@ -7,8 +7,36 @@ More: https://developers.facebook.com/docs/graph-api/webhooks
 
 The code in this tutorial is based on the [Hello World Stream tutorial](https://github.com/VectorWatch/Developer-Platform/wiki/Getting-Started-with-Vector-Watch-Streams), so please make sure you go over that sample before continuing with this one.
 
-In the Hello World stream we built a stream that was showing a basic "Hello World!" text on a user's watch. In this tutorial we will update it to ...........
+In the Hello World stream we built a stream that was showing a basic "Hello World!" text on a user's watch. In this tutorial we will update it to update the stream call based on a webhook.
 
+Each stream exposes a specific URL that you can use as a webhook. The URL contains the stream UUID, that you can get from the stream editing URL:
+
+`https://developer.vectorwatch.com/plaform/#/developer/stream/**12345678901234567890**/0`
+
+```js
+vectorWatch.on('webhook', function (event, response) {
+    logger.info('Webhook!');
+    
+    var streamText = event.getQuery()['msg'];
+    if (typeof streamText == 'undefined') {
+        streamText = 'Unknown';
+    }
+    pushUpdate(streamText);
+    
+    response.setContentType('text/plain');
+    response.statusCode = 200;
+    response.setContent('OK');
+    response.send();
+});
+
+function pushUpdate(streamText) {
+    storageProvider.getAllUserSettingsAsync().then(function(records) {
+        for (var i=0; i<records.length; i++) {
+            vectorWatch.pushStreamValue(records[i].channelLabel, streamText);
+        }
+    });
+}
+```
 ..............
 
 ..............
