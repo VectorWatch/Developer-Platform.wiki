@@ -10,7 +10,7 @@ Returns an object with the GET/POST parameters
 
 Returns the request headers
 
-**String event.getContent**
+**String event.getContent()**
 
 Returns the request content (body)
 
