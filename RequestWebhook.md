@@ -2,6 +2,10 @@
 
 #### Public Methods and Properties
 
+**String event.getMethod()**
+
+Returns the current request method - GET, POST, PUT, DELETE or HEAD
+
 **Object event.getQuery()**
 
 Returns an object with the GET/POST parameters
