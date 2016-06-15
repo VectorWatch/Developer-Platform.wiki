@@ -86,16 +86,16 @@ To listen to the "webhook" event on your code:
 **[vectorWatch](#vectorwatch).on('webhook', function(event:[RequestWebhookEvent](https://github.com/VectorWatch/Developer-Platform/wiki/RequestWebhook#requestwebhookevent), response:[RequestWebhookResponse](https://github.com/VectorWatch/Developer-Platform/wiki/RequestWebhook#requestwebhookresponse)) {});**
 ## Logger
 
-**[vectorWatch](#vectorwatch).logger**
+**[vectorWatch](#vectorwatch).logger;**
 
 The output will be captured by the Vector Cloud platform and made available to the developers for debugging purposes.
 
 #### Public Methods and Properties
 
-**Logger.info(message:String)**
+**Logger.info(message:String);**
 
 Logs the message, outputs to the browser's console if running in the browser / will be discarded when running in production (in a docker).
 
-**Logger.error(message:String)**
+**Logger.error(message:String);**
 
 Logs the message, outputs to the browser's console if running in the browser / will be logged and made available to the developer when running in production (in a docker).
