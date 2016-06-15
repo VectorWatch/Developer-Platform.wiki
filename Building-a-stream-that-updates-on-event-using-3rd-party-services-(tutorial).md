@@ -19,7 +19,7 @@ The URL that you would then use as the WebHook URL has the following format:
 
 https://endpoint.vector.watch/VectorCloud/rest/v1/stream/**12345678901234567890**/webhook
 
-When this URL is called, the "webhooks" event is thrown in your code. You'll nee to write the proper code to catch this event, followed by an eventual push to some or all the users that are subscribed:
+When this URL is called, the "webhooks" event is triggered in your code. You'll nee to write the proper code to catch this event, followed by an eventual push to some or all the users that are subscribed:
 
 ```js
 vectorWatch.on('webhook', function (event, response) {
