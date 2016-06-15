@@ -46,6 +46,10 @@ function pushUpdate(streamText) {
 }
 ```
 
+See more about the "webhooks" events in our [API documentation](https://github.com/VectorWatch/Developer-Platform/wiki/Streams-API-Reference#vectorwatch-events).
+
+
+
 As you can see, we are using the Vector Watch storageProvider to be able to cycle through the users that subscribed to this stream, so make sure you add it at the top of your stream:
 
 ```js
