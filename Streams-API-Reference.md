@@ -10,10 +10,7 @@ All streams should use the VectorWatch module and instantiate it to make sure it
 
 ```js
 var VectorWatch = require('vectorwatch-browser');
-var vectorWatch = new VectorWatch({
-    streamUID: process.env.STREAM_UID,
-    token: process.env.VECTOR_TOKEN
-});
+var vectorWatch = new VectorWatch();
 ```
 
 #### Public Methods and Properties
