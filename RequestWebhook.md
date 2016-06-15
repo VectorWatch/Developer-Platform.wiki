@@ -8,7 +8,7 @@ Returns an object with the GET/POST parameters
 
 **Object event.getHeaders()**
 
-Returns the request headers
+Returns an object with the request headers
 
 **String event.getContent()**
 
