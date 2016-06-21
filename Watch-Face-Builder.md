@@ -2,6 +2,8 @@ On the Vector Watch Platform anyone can create custom watch faces to use on thei
 
 To create one, you'll have to log-in to the Developer Platform Portal with your Vector Watch account at https://developer.vectorwatch.com/, click the "My Faces" link then "Create New".
 
+Check out this video explaining how the watch face builder works: https://www.youtube.com/watch?v=uHD8Yzl9sZ0&list=PLTd2OaQUnl9fxdqlh82Qlo29e2GviCh7V
+
 A watch face is made of several components:
 
 ## The Background Image
