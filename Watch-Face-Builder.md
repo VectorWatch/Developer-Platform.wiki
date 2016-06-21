@@ -57,3 +57,11 @@ Please remember that end users that will download your watch face will be able t
 Gauges are sub-dials that you can add to your watch faces. They can be displayed as hands, or as a round progress bar. They can display time-related data (hour, minute, etc), activity goals, battery level and more.
 
 The Angle Limits setting is useful when you want to have a gauge that does not go for 360 degrees.
+
+## Publishing a watch face
+
+When you are done designing your watch face, you can publish it in the Vector Watch Store. Publishing it privately means that only you will be able to see it in the Vector Watch Store on your phone, assuming that you are logged-in with the same Vector Watch account.
+
+You can also share your watch face with someone that owns a watch. When publishing, choose the "share with friends" option. This will generate a link that you can send to anyone or post on social media. When accessing the link, users will be asked to log-in and "accept the watch face". Once accepted, it will show up on their phones in the Vector Watch Store.
+
+If you want the watch face to be publicly available to anyone that owns a watch, you can publish it publicly. This will put it "in review", and our team of curators will review it, give you feedback, and eventually approve it in the store. 
