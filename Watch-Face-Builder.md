@@ -31,3 +31,13 @@ Disk hands have a disk radius and the rotation offset that represents the distan
 Try adding an hour, minute and second disk hands then play with the radius and the rotation offset to see how it varies.
 
 ### Image Hands
+
+Assuming that you are designing your own hands, you can export them as image files (PNGs or similar) and use them on your watch face. The watch will know how to rotate them automatically and uses the rotation offset in a similar way as the Line Hands.
+
+It is advised that the watch hands that you design have an odd number of pixels in width, so that they are nicely aligned to the center of the watch.
+
+## Digital Elements / Digital Time
+
+Use this element to display a digital time (e.g. 10:10:35) on the watch.
+
+The time will be displayed in a box (the red dotted box from the watch emulator), and have a specific alignment relative to the box (top-center, bottom-left, and so on).
