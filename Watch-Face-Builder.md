@@ -41,3 +41,13 @@ It is advised that the watch hands that you design have an odd number of pixels 
 Use this element to display a digital time (e.g. 10:10:35) on the watch.
 
 The time will be displayed in a box (the red dotted box from the watch emulator), and have a specific alignment relative to the box (top-center, bottom-left, and so on).
+
+You can show/hide the red dotted box, and also enable the watch design grid in the emulator to help you align it properly.
+
+## Streams
+
+This is where you can add certain streams to your watch face. There is a list of predefined streams for you to choose from like Steps, Date, Battery and so on.
+
+Assuming you want to build a watch face that has lots of streams, but not make it look too busy, you can leave some of them "Empty" (from the streams selection).
+
+Please remember that end users that will download your watch face will be able to customize the streams on the watch face.
