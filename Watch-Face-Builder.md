@@ -20,10 +20,14 @@ Assuming you are building a watch face that has analog hands, this is where you 
 
 ### Line Hands
 
-Like hands have a certain length, a thickness (you might want to use an odd number of pixels there to be rendered correctly), a rotation point (you can click the "Center" link next to it to make sure it's centered), and a rotation offset.
+Hands have a certain length, a thickness (you might want to use an odd number of pixels there to be rendered correctly), a rotation point (you can click the "Center" link next to it to make sure it's centered), and a rotation offset.
 
 The rotation offset is an important element since you can use it to give your hands a trail. Try adding an hour, minute and second hands then enter something like "-10" to all three elements to see how this works.
 
 ### Disk Hands
+
+Disk hands have a disk radius and the rotation offset that represents the distance between the positioning point (usually the center of the watch) and the center of the disk.
+
+Try adding an hour, minute and second disk hands then play with the radius and the rotation offset to see how it varies.
 
 ### Image Hands
