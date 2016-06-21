@@ -66,4 +66,8 @@ When you are done designing your watch face, you can publish it in the Vector Wa
 
 You can also share your watch face with someone that owns a watch. When publishing, choose the "share with friends" option. This will generate a link that you can send to anyone or post on social media. When accessing the link, users will be asked to log-in and "accept the watch face". Once accepted, it will show up on their phones in the Vector Watch Store.
 
-If you want the watch face to be publicly available to anyone that owns a watch, you can publish it publicly. This will put it "in review", and our team of curators will review it, give you feedback, and eventually approve it in the store. 
+If you want the watch face to be publicly available to anyone that owns a watch, you can publish it publicly. This will put it "in review", and our team of curators will review it, give you feedback, and eventually approve it in the store.
+
+## Design Resources
+
+We have prepared a set of design resources that can guide you build amazing watch faces. You can download it from here: https://drive.google.com/folderview?id=0B8W4q2dpPHLNSGd1eTE4bkFXeEU&usp=sharing
