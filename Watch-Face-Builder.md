@@ -51,3 +51,9 @@ This is where you can add certain streams to your watch face. There is a list of
 Assuming you want to build a watch face that has lots of streams, but not make it look too busy, you can leave some of them "Empty" (from the streams selection).
 
 Please remember that end users that will download your watch face will be able to customize the streams on the watch face.
+
+## Gauges
+
+Gauges are sub-dials that you can add to your watch faces. They can be displayed as hands, or as a round progress bar. They can display time-related data (hour, minute, etc), activity goals, battery level and more.
+
+The Angle Limits setting is useful when you want to have a gauge that does not go for 360 degrees.
