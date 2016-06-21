@@ -70,4 +70,6 @@ If you want the watch face to be publicly available to anyone that owns a watch,
 
 ## Design Resources
 
-We have prepared a set of design resources that can guide you build amazing watch faces. You can download it from here: https://drive.google.com/folderview?id=0B8W4q2dpPHLNSGd1eTE4bkFXeEU&usp=sharing
+We have prepared a set of design resources that can guide you build amazing watch faces.
+
+You can find it at https://drive.google.com/folderview?id=0B8W4q2dpPHLNSGd1eTE4bkFXeEU&usp=sharing
