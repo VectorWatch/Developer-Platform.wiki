@@ -14,3 +14,16 @@ One thing that you have to be aware of is the image size. For the Luna, the back
 
 Since you might want a pixel to be right in the middle of the watch face, you should leave the last row and column of your background empty. So the design surface is really 239x239 or 143x167, with the center at 119x119 or 71x83.
 
+## The Analog Elements
+
+Assuming you are building a watch face that has analog hands, this is where you add them. There are multiple types of hands that we support. Lines, Disks and Images. Depending on how you want your watch face to look, you can use either one.
+
+### Line Hands
+
+Like hands have a certain length, a thickness (you might want to use an odd number of pixels there to be rendered correctly), a rotation point (you can click the "Center" link next to it to make sure it's centered), and a rotation offset.
+
+The rotation offset is an important element since you can use it to give your hands a trail. Try adding an hour, minute and second hands then enter something like "-10" to all three elements to see how this works.
+
+### Disk Hands
+
+### Image Hands
