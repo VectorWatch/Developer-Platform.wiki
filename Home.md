@@ -15,6 +15,9 @@ The Developer Cloud consists of a set of Docker containers where your code will 
 ## Watch Faces
 In this section we will explain what makes a watch face, and give a high level overview of how one would go about building one.
 
+See our [in-depth documentation of the Watch Face Builder](https://github.com/VectorWatch/Developer-Platform/wiki/Watch-Face-Builder)
+ for more information.
+
 See http://developer.vectorwatch.com/platform/ to start building your own watch faces.
 
 ## Streams
