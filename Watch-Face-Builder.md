@@ -74,7 +74,7 @@ We have prepared a set of design resources that can guide you build amazing watc
 
 You can find it at https://drive.google.com/folderview?id=0B8W4q2dpPHLNSGd1eTE4bkFXeEU&usp=sharing
 
-# Sharing your design resources
+## Sharing your design resources
 
 Have you designed some nice backgrounds and hands? Feel free to upload them here to be shared with our community:
 
