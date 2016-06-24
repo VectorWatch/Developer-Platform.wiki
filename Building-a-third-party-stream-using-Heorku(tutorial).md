@@ -29,7 +29,7 @@ git push heroku master
 heroku ps:scale web=1
 ```
 
-Let's now edit the stream created in the Vector platform. If you didn't create a new stream yet, you should do this first. After that, we should set the newly created app’s URL to your stream. For this, go to the stream’s settings tab and check the specific checkbox that allows you to set the stream URL. We now need the newly created Hero‘u app’s lin’. To get this you may either type `heroku open` in your console, or get it from the Heroku console, where you have all your apps. The link should be something like [https://vector-hello-world.herokuapp.com/](https://vector-hello-world.herokuapp.com/), depending on your app's name. Paste that URL into the stream settings and then save the stream.
+Let's now edit the stream created in the Vector platform. If you didn't create a new stream yet, you should do this first. After that, we should set the newly created app’s URL to your stream. For this, go to the stream’s settings tab and check the specific checkbox that allows you to set the stream URL. We now need the newly created created Heroku app’s link. To get this you may either type `heroku open` in your console, or get it from the Heroku console, where you have all your apps. The link should be something like [https://vector-hello-world.herokuapp.com/](https://vector-hello-world.herokuapp.com/), depending on your app's name. Paste that URL into the stream settings and then save the stream.
 
 
 After this we need to set up the stream's environment variables. Go to [https://dashboard.heroku.com/](https://dashboard.heroku.com/) to the newly created app, settings tab and click on Reveal Config Vars. You will have to manually add the following variables and values for them:
