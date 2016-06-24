@@ -7,21 +7,21 @@
 ### Steps
 
 Now let's clone the existent repository that contains all the required files.
-
-`git clone https://github.com/VectorWatch/hello-heroku.git`
-
+```
+git clone https://github.com/VectorWatch/hello-heroku.git
+```
 Alternatively, you can create this from scratch by initialising a new git repo and copying the existing files(`index.js` and `package.json`) from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku).
 
 Now let's check that everything works fine and that you have the necessary requirements. First of all let's install the node requirements and run the code. 
-
-`npm install & npm start`
-
+```
+npm install & npm start
+```
 This should just print to your console that it started running `index.js`. If this fails, please check that you have node and npm both installed. 
 
 After this, we'll move to Heroku and deploy this application into one of their servers. In order to achieve this, let's create a new app on Heroku.
-
-`heroku create vector-hello-world`
-
+```
+heroku create vector-hello-world
+```
 Then, we'll push the changes to this newly created app and we'll make sure it runs on 1 dyno, the free option.  
 
 ```
