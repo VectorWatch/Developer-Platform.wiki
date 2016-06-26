@@ -14,7 +14,9 @@ Alternatively, you can create this from scratch by initialising a new git repo a
 
 Now let's check that everything works fine and that you have the necessary requirements. First of all let's install the node requirements and run the code. 
 ```
-npm install & npm start
+cd hello-heroku
+npm install
+npm start
 ```
 This should just print to your console that it started running `index.js`. If this fails, please check that you have node and npm both installed. 
 
