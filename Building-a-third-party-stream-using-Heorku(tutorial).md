@@ -3,6 +3,7 @@
 * Download and install git -- [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 * Download and install node -- [https://nodejs.org/en/](https://nodejs.org/en/)
 * Download, install and login with heroku toolbelt -- [https://toolbelt.heroku.com/](https://toolbelt.heroku.com/)
+* Create an account on Heroku (https://signup.heroku.com/)
 
 ### Steps
 
@@ -24,6 +25,8 @@ After this, we'll move to Heroku and deploy this application into one of their s
 ```
 heroku create vector-hello-world
 ```
+Please note that Heroku app names are unique, so you'll have to give it a unique name.
+
 Then, we'll push the changes to this newly created app and we'll make sure it runs on 1 dyno, the free option.  
 
 ```
