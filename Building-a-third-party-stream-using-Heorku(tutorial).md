@@ -7,11 +7,21 @@
 
 ### Steps
 
-Now let's clone the existent repository that contains all the required files.
+Now let's create a new repository that contains all the required files. 
 ```
-git clone https://github.com/VectorWatch/hello-heroku.git
+mkdir hello-heroku
+cd hello-heroku
+git init
 ```
-Alternatively, you can create this from scratch by initialising a new git repo and copying the existing files(`index.js` and `package.json`) from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku).
+
+Now just create 2 files, `index.js` and `package.js` with the contents from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku). You can also use any other script from our tutorials([https://github.com/VectorWatch/Developer-Platform/tree/master/streams](https://github.com/VectorWatch/Developer-Platform/tree/master/streams)) instead of index.js, but note that you may need to add some specific behaviour for heroku servers. Let's now commit these initial changes:
+
+```
+git add .
+git commit -m "Initial commit"
+```
+
+Alternatively, you can **fork** and **clone** our hello-heroku repository on Github from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku).
 
 Now let's check that everything works fine and that you have the necessary requirements. First of all let's install the node requirements and run the code. 
 ```
