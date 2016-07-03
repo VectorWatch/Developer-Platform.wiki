@@ -14,11 +14,30 @@ cd hello-heroku
 git init
 ```
 
-Now just create 2 files, `index.js` and `package.js` with the contents from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku). You can also use any other script from our tutorials([https://github.com/VectorWatch/Developer-Platform/tree/master/streams](https://github.com/VectorWatch/Developer-Platform/tree/master/streams)) instead of index.js, but note that you may need to add some specific behaviour for heroku servers. Let's now commit these initial changes:
+Now just create 2 files, `index.js` and `package.js` with the contents from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku). You can also use any other script from our tutorials([https://github.com/VectorWatch/Developer-Platform/tree/master/streams](https://github.com/VectorWatch/Developer-Platform/tree/master/streams)) instead of index.js. Let's now commit these initial changes:
 
 ```
 git add .
 git commit -m "Initial commit"
+```
+
+Please note that if you used another file from our tutorials, you may want to add some code to keep your server up and running at every time. Because Heroku would kill your instance if there is no incoming connection, we added a custom rule to our scheduler that will trigger a request for our instance, every 30 minutes.
+
+```
+function keepAlive() {
+    //A request to Vector server on the webhook endpoint will trigger an outside request for the current application
+    var url = 'https://endpoint.vector.watch/VectorCloud/rest/v1/stream/'+process.env.STREAM_UUID+'/webhook';
+    request(url);
+}
+
+function scheduleJob() {
+    // Custom rule in order to keep the heroku server alive.
+    var scheduleRuleHeroku = new Schedule.RecurrenceRule();
+    scheduleRuleHeroku.minute = [0,30];
+    Schedule.scheduleJob(scheduleRuleHeroku, keepAlive);
+}
+
+vectorWatch.createServer(scheduleJob);
 ```
 
 Alternatively, you can **fork** and **clone** our hello-heroku repository on Github from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku).
