@@ -2,8 +2,9 @@
 
 * Download and install git -- [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 * Download and install node -- [https://nodejs.org/en/](https://nodejs.org/en/)
-* Download, install and login with heroku toolbelt -- [https://toolbelt.heroku.com/](https://toolbelt.heroku.com/)
 * Create an account on Heroku (https://signup.heroku.com/)
+* Download, install and login with heroku toolbelt -- [https://toolbelt.heroku.com/](https://toolbelt.heroku.com/)
+
 
 ### Steps
 
