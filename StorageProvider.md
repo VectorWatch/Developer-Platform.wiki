@@ -14,6 +14,10 @@ Returns a list with all DISTINCT user settings and channelLabels based on all th
 
 Let's assume that you have a stream that has a configuration step with 4 options, and 5 users added the stream. 2 chose the 1st option, 2 the 2nd and 1 the 3rd option, while none the 4th option. The list of user settings will have 3 elements - one for every combination of settings that were used.
 
+**records[i].userSettings** is an object with all the settings for the current user
+
+**records[i].channelLabel** is used to identify the users so that we can send them push notifications
+
 When using the **vectorWatch.pushStreamValue(records[i].channelLabel, streamText)** call further on, you will send the streamText 3 times, and the Vector Cloud will multiplex it to the 5 users that subscribed.
 
 logger.info() the list to understand how it's populated
