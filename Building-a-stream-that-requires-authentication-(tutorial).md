@@ -25,7 +25,7 @@ var StorageProvider = require('vectorwatch-storageprovider');
 var storageProvider = new StorageProvider();
 vectorWatch.setStorageProvider(storageProvider);
 
-var authProvider = new OAuth2Provider (StorageProvider, {
+var authProvider = new OAuth2Provider (storageProvider, {
     clientId: '***', // your App Id
     clientSecret: '***', // your App Secret
 
