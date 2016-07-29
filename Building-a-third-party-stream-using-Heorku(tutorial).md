@@ -109,7 +109,7 @@ Then, we copy these into the mysql command that will run the dump sql.
 mysql --host={{db_host}} --user={{db_user}} --password={{db_pass}} --reconnect {{db_name}} < dump.sql
 ```
 
-In this particular case the command will be `mysql --host=_us-cdbr-iron-east-04.cleardb.net_ --user=_b3319d3c66xxxx_ --password=_e89dxxxx_ --reconnect _heroku_6b696e5416fxxxx_ < dump.sql`.
+In this particular case the command will be `mysql --host=us-cdbr-iron-east-04.cleardb.net --user=b3319d3c66xxxx --password=e89dxxxx --reconnect heroku_6b696e5416fxxxx < dump.sql`.
 Then we need to store the credentials from above in some environment variables, so that the module is aware of them. Go back to heroku dashboard and add the following environment variables from `Settings->Config variables tab`. 
 
 ```
