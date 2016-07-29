@@ -4,7 +4,7 @@
 * Download and install node -- [https://nodejs.org/en/](https://nodejs.org/en/)
 * Create an account on Heroku (https://signup.heroku.com/)
 * Download, install and login with heroku toolbelt -- [https://toolbelt.heroku.com/](https://toolbelt.heroku.com/)
-
+* Download and install mysql -- [http://dev.mysql.com/downloads/mysql/](http://dev.mysql.com/downloads/mysql/)
 
 ### Steps
 
@@ -15,7 +15,7 @@ cd hello-heroku
 git init
 ```
 
-Now just create 2 files, `index.js` and `package.js` with the contents from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku). You can also use any other script from our tutorials([https://github.com/VectorWatch/Developer-Platform/tree/master/streams](https://github.com/VectorWatch/Developer-Platform/tree/master/streams)) instead of index.js. Let's now commit these initial changes:
+Now just create 3 files, `index.js`, `package.js` and `dump.sql` with the contents from [https://github.com/VectorWatch/hello-heroku](https://github.com/VectorWatch/hello-heroku). You can also use any other script from our tutorials([https://github.com/VectorWatch/Developer-Platform/tree/master/streams](https://github.com/VectorWatch/Developer-Platform/tree/master/streams)) instead of `index.js`. Let's now commit these initial changes:
 
 ```
 git add .
@@ -90,5 +90,35 @@ As you can see, above there are some variables that you will have to set from th
 * {{version}} - the stream version. You can find this in the link of your stream(check image below)
 
 ![](http://i132.photobucket.com/albums/q9/radumvlad/13493356_10154555854504341_816735220_o.jpeg)
+
+The next step involves configuring the storage(a mysql server). For this we will be using ClearDB, a heroku add-on. First, we need to add this to our current project, from the terminal. 
+
+```
+heroku addons:create cleardb:ignite
+```
+
+After this we need to run the `dump.sql` file for the new created database. In order to do this we will first find out the database credentials with `heroku config | grep CLEARDB_DATABASE_URL`. The response should be something like `CLEARDB_DATABASE_URL: mysql://b3319d3c66xxxx:e89dxxxx@us-cdbr-iron-east-04.cleardb.net/heroku_6b696e5416fxxxx?reconnect=true`. From this response, we can now get the viable information to connect to the MySQL server and run the dump file. We need the following: 
+* {{db_name}} - heroku_6b696e5416fxxxx
+* {{db_host}} - us-cdbr-iron-east-04.cleardb.net
+* {{db_user}} - b3319d3c66xxxx
+* {{db_pass}} - e89dxxxx
+Then, we copy these into the mysql command that will run the dump sql. 
+
+```
+mysql --host={{db_host}} --user={{db_user}} --password={{db_pass}} --reconnect {{db_name}} < dump.sql
+```
+
+In this particular case the command will be `mysql --host=_us-cdbr-iron-east-04.cleardb.net_ --user=_b3319d3c66xxxx_ --password=_e89dxxxx_ --reconnect _heroku_6b696e5416fxxxx_ < dump.sql`.
+Then we need to store the credentials from above in some environment variables, so that the module is aware of them. Go back to heroku dashboard and add the following environment variables from `Settings->Config variables tab`. 
+
+```
+VECTOR_DB {{db_name}}
+VECTOR_DB_HOST {{db_host}}
+VECTOR_DB_USER {{db_user}}
+VECTOR_DB_PASS {{db_pass}}
+VECTOR_DB_CONN_LIMIT 10
+```
+
+Also, you need to set the maximum number of connections, which, for a free plan on ClearDB is 10. 
 
 You can now publish your stream as a private one and test it by downloading and installing it on a face. For a better debug, you can also check the logs for the newly created Heroku app. This is achieved by tapping on More and View Logs, in the Heroku current app’s dashboard.
