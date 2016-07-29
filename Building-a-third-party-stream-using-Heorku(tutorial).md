@@ -73,7 +73,7 @@ After this we need to set up the stream's environment variables. Go to [https://
 CONTENT_P_VERSION 4
 PORT 80
 PUSH_URL http://endpoint.vector.watch/VectorCloud/rest/v1/stream/push
-STORAGE memory
+STORAGE mysql
 STREAM_NAME {{name}}
 STREAM_UUID {{uuid}}
 USER_EMAIL {{user_emal}}
