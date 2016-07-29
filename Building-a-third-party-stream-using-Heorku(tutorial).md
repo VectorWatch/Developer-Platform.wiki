@@ -102,6 +102,7 @@ After this we need to run the `dump.sql` file for the new created database. In o
 * {{db_host}} - us-cdbr-iron-east-04.cleardb.net
 * {{db_user}} - b3319d3c66xxxx
 * {{db_pass}} - e89dxxxx
+
 Then, we copy these into the mysql command that will run the dump sql. 
 
 ```
