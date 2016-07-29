@@ -91,13 +91,13 @@ As you can see, above there are some variables that you will have to set from th
 
 ![](http://i132.photobucket.com/albums/q9/radumvlad/13493356_10154555854504341_816735220_o.jpeg)
 
-The next step involves configuring the storage(a mysql server). For this we will be using ClearDB, a heroku add-on. First, we need to add this to our current project, from the terminal. 
+The next step involves configuring the storage(a mysql server). For this we will use ClearDB, a heroku add-on. First, we need to add this from the terminal to our current project.
 
 ```
 heroku addons:create cleardb:ignite
 ```
 
-After this we need to run the `dump.sql` file for the new created database. In order to do this we will first find out the database credentials with `heroku config | grep CLEARDB_DATABASE_URL`. The response should be something like `CLEARDB_DATABASE_URL: mysql://b3319d3c66xxxx:e89dxxxx@us-cdbr-iron-east-04.cleardb.net/heroku_6b696e5416fxxxx?reconnect=true`. From this response, we can now get the viable information to connect to the MySQL server and run the dump file. We need the following: 
+After this we need to run the dump.sql file for the newly created database. In order to do this, first we need to find out the database credentials with `heroku config | grep CLEARDB_DATABASE_URL`. The response should be something like `CLEARDB_DATABASE_URL: mysql://b3319d3c66xxxx:e89dxxxx@us-cdbr-iron-east-04.cleardb.net/heroku_6b696e5416fxxxx?reconnect=true`. From this response, we can now get the viable information to connect to the MySQL server and run the dump file. We need the following: 
 * {{db_name}} - heroku_6b696e5416fxxxx
 * {{db_host}} - us-cdbr-iron-east-04.cleardb.net
 * {{db_user}} - b3319d3c66xxxx
