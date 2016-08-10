@@ -1,6 +1,6 @@
 ## Environment variables
 
-**process.env.STREAM_UID** - your unique identifier for your stream. It is automatically generated and added to the Docker environment.
+**process.env.STREAM_UUID** - your unique identifier for your stream. It is automatically generated and added to the Docker environment.
 
 **process.env.VECTOR_TOKEN** - your developer authentication token. It is automatically generated and added to the Docker environment.
 
