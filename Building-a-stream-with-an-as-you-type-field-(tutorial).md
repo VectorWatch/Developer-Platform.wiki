@@ -58,10 +58,10 @@ All that's now left is to create the `getCountriesList` function that will popul
 
 ```js
 function getCountriesList(searchTerm) {
-    return new Promise(function (resolve, reject) {
+    return new Promise(function(resolve, reject) {
         var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(searchTerm);
 
-        request(url, function (error, httpResponse, body) {
+        request(url, function(error, httpResponse, body) {
             if (httpResponse.statusCode != 200) {
                 reject('Countries REST call error ' + httpResponse.statusCode + ' for ' + url + ' : ' + error);
             }
