@@ -39,9 +39,10 @@ vectorWatch.on('webhook', function (event, response) {
 
 function pushUpdate(streamText) {
     storageProvider.getAllUserSettingsAsync().then(function(records) {
-        for (var i=0; i<records.length; i++) {
-            vectorWatch.pushStreamValue(records[i].channelLabel, streamText);
-        }
+        records.forEach(function(record) {
+            // record.userSettings
+            vectorWatch.pushStreamValue(record.channelLabel, streamText);
+        });
     });
 }
 ```
