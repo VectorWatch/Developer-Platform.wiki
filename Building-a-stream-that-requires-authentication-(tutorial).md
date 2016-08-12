@@ -30,7 +30,8 @@ var authProvider = new OAuth2Provider (storageProvider, {
     clientSecret: '***', // your App Secret
 
     accessTokenUrl: 'https://graph.facebook.com/oauth/access_token',
-    authorizeUrl: 'https://www.facebook.com/dialog/oauth?response_type=code&scope=user_events,user_posts'
+    authorizeUrl: 'https://www.facebook.com/dialog/oauth?response_type=code&scope=user_events,user_posts',
+    callbackUrl: 'https://developer.vectorwatch.com/platform/authCallback/'+process.env.STREAM_UUID+'/' + process.env.VERSION
 });
 vectorWatch.setAuthProvider(authProvider);
 ```
