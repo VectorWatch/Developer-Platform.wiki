@@ -35,7 +35,7 @@ vectorWatch.on('options', function(event, response) {
 
     switch(settingName) {
         case 'Country':
-            getCountriesList(searchTerm).then(function(countries) {
+            getCountries(searchTerm).then(function(countries) {
                 countries.forEach(function(country) {
                     response.addOption(country['name']);
                 });
@@ -54,23 +54,28 @@ vectorWatch.on('options', function(event, response) {
 });
 ```
 
-All that's now left is to create the `getCountriesList` function that will populate the response object:
+All that's now left is to create the `getCountries` function that will populate the response object:
 
 ```js
-function getCountriesList(searchTerm) {
-    return new Promise(function(resolve, reject) {
-        var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(searchTerm);
+function getCountries(country) {
+    return new Promise(function (resolve, reject) {
+        var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(country);
+        request(url, function (error, httpResponse, body) {
+            if (error) {
+                reject('REST call error: ' + error.message + ' for ' + url);
+                return;
+            }
 
-        request(url, function(error, httpResponse, body) {
-            if (httpResponse.statusCode != 200) {
-                reject('Countries REST call error ' + httpResponse.statusCode + ' for ' + url + ' : ' + error);
+            if (httpResponse && httpResponse.statusCode != 200) {
+                reject('REST call error: ' + httpResponse.statusCode + ' for ' + url);
+                return;
             }
 
             try {
-                var bodyObject = JSON.parse(body);
-                resolve(bodyObject);
+                body = JSON.parse(body);
+                resolve(body);
             } catch(err) {
-                reject('Malformed REST service response for ' + url + ': ' + err.message);
+                reject('Malformed JSON response from ' + url + ': ' + err.message);
             }
 
         });
@@ -99,7 +104,6 @@ vectorWatch.on('subscribe', function(event, response) {
     }
 
     response.setValue(streamText);
-
     response.send();
 });
 ```
@@ -109,20 +113,19 @@ At this point you have a dynamic configuration screen for your stream, with the 
 If you want to complicate it a bit further, we can update it so that when the user sets up the stream, during the "subscribe" event it calls the REST web service again getting something like the currency used in that country:
 
 ```js
-
 vectorWatch.on('subscribe', function(event, response) {
     // your stream was added to a watch face
     var streamText;
     try {
-        getCountryCurrency(event.getUserSettings().settings['Country'].name).then(function(currency) {
-            response.setValue(currency);
+        getCountries(event.getUserSettings().settings['Country'].name).then(function(body) {
+            response.setValue(body[0]['currencies'][0]);
             response.send();
         }).catch(function(e) {
             logger.error(e);
             response.setValue("ERROR");
             response.send();
         });
-
+        
         logger.info('on subscribe: ' + streamText);
     } catch(err) {
         logger.error('on subscribe - malformed user setting: ' + err.message);
@@ -130,26 +133,6 @@ vectorWatch.on('subscribe', function(event, response) {
         response.send();
     }
 });
-
-function getCountryCurrency(country) {
-    return new Promise(function (resolve, reject) {
-        var url = 'https://restcountries.eu/rest/v1/name/' + encodeURIComponent(country);
-
-        request(url, function (error, httpResponse, body) {
-            if (httpResponse.statusCode != 200) {
-                reject('Countries REST call error ' + httpResponse.statusCode + ' for ' + url + ' : ' + error);
-            }
-
-            try {
-                var bodyObject = JSON.parse(body);
-                resolve(bodyObject[0]['currencies'][0]);
-            } catch(err) {
-                reject('Malformed REST service response for ' + url + ': ' + err.message);
-            }
-
-        });
-    });
-}
 ```
 
 You can find the final code for this sample in the [autocomplete.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/autocomplete.js) file in this repository.
