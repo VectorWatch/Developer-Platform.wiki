@@ -25,6 +25,8 @@ git commit -m "Initial commit"
 Please note that if you used another file from our tutorials, you may want to add some code to keep your server up and running at every time. Because Heroku would kill your instance if there is no incoming connection, we added a custom rule to our scheduler that will trigger a request for our instance, every 30 minutes.
 
 ```
+var request = require('request');
+
 function keepAlive() {
     //A request to Vector server on the webhook endpoint will trigger an outside request for the current application
     var url = 'https://endpoint.vector.watch/VectorCloud/rest/v1/stream/'+process.env.STREAM_UUID+'/webhook';
