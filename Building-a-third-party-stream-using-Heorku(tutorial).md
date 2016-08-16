@@ -24,7 +24,7 @@ git commit -m "Initial commit"
 
 Please note that if you used another file from our tutorials, you may want to add some code to keep your server up and running at every time. Because Heroku would kill your instance if there is no incoming connection, we added a custom rule to our scheduler that will trigger a request for our instance, every 30 minutes.
 
-```
+```js
 var request = require('request');
 
 function keepAlive() {
