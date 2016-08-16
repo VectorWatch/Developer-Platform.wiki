@@ -9,7 +9,7 @@
 ### Steps
 
 Now let's create a new repository that contains all the required files. 
-```
+```shell
 mkdir hello-heroku
 cd hello-heroku
 git init
