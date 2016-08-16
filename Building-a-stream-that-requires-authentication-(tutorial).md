@@ -21,6 +21,7 @@ Since this box is now checked, we need to register a auth provider with Vector W
 ```js
 var OAuth2Provider = require('vectorwatch-authprovider-oauth2');
 var StorageProvider = require('vectorwatch-storageprovider');
+var request = require('request');
 
 var storageProvider = new StorageProvider();
 vectorWatch.setStorageProvider(storageProvider);
