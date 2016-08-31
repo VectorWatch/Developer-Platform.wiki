@@ -80,3 +80,7 @@ As you can see, above there are some variables that you will have to set from th
 ![](http://i132.photobucket.com/albums/q9/radumvlad/13493356_10154555854504341_816735220_o.jpeg)
 
 You can now publish your stream as a private one and test it by downloading and installing it on a face. For a better debug, you can also check the logs for the newly created Heroku app. This is achieved by tapping on More and View Logs, in the Heroku current app’s dashboard.
+
+At this point, your stream should work just fine with one limitation. If you build it in a way that it sends push updates to your customers on webhook or regularly, since the storage method used here is "memory", when the heroku app will restart all the subscribed users to your stream will be deleted. As a result, push updates will not reach old subscribers any more.
+
+To add a persistence layer to your stream, you will need to use a persistent storage system - like a database. See this next tutorial on how to achieve this: [Adding a persistence layer to your Heroku-hosted stream (tutorial)](Adding-a-persistence-layer-to-your-Heroku-hosted-stream-(tutorial))
