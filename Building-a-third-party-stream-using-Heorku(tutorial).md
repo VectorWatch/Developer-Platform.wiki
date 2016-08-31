@@ -1,3 +1,9 @@
+### Why host a stream on Heroku (or a similar platform)
+
+When developing new streams using our in-browser interface, you might run into some limitations where for example you cannot make certain HTTP requests due to HTTP access control (CORS) limitations. In this case, the HTTP requests that you might make to reach other services will not pass through when made from your browser, but should work just fine when made from a server-based node.js environment.
+
+Another reason why you might want to host your own streams is if you don't want to share on our servers some secret authentication keys, or when you need more flexibility than what our hosting service provides.
+
 ### Prerequisite
 
 * Download and install git -- [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
