@@ -175,4 +175,6 @@ function scheduleJob() {
 vectorWatch.createServer(scheduleJob);
 ```
 
-At this point we are all set.
+At this point we are all set, and the stream should work as expected.
+
+You can find the final code for this sample in the [exchange.js](https://github.com/VectorWatch/Developer-Platform/blob/master/streams/exchange.js) file in this repository.
