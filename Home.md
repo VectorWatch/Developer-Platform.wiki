@@ -48,7 +48,7 @@ The Facebook stream can update based on an event. This means that in the Develop
 **Other resources** 
 
 * [Using icons with streams](https://github.com/VectorWatch/Developer-Platform/wiki/Using-icons-with-streams)
-* aa
+* [Existing streams and their types](https://github.com/VectorWatch/Developer-Platform/wiki/Existing-streams-&-their-types)
 
 ## Watch Apps
 
