@@ -45,6 +45,11 @@ The weather stream will update every 30 minutes. This means that in the Develope
 
 The Facebook stream can update based on an event. This means that in the Developer Cloud one can implement an endpoint that can be called by the Facebook cloud whenever an event occurs. For example, you might register to get updates when you get new likes on one of your posts.
 
+**Other resources** 
+
+* [Using icons with streams](https://github.com/VectorWatch/Developer-Platform/wiki/Using-icons-with-streams)
+* aa
+
 ## Watch Apps
 
 In this section we will explain what makes a watch app, and give a high level overview of how one would go about building one.
