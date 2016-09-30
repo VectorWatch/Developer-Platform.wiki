@@ -1,3 +1,23 @@
+The Vector Operating System comes with a set of pre-defined icons that you can use in the streams that you create.
+
+Each icon has a corresponding UTF-8 code listed in the table below.
+
+To test these, I would start from the "Hello World" stream sample, and replace the following line:
+
+```js
+    response.setValue("Hello World!");
+```
+
+With this one: 
+
+```js
+    response.setValue("Hello " + String.fromCharCode(0xe000));
+```
+
+This will print the word "Hello" followed by the "Steps" icon.
+
+Here is a full list of all the icons that you can use in your streams:
+
 |UTF8 Code|Corresponding Icon|
 |---|---|
 |e000|Steps|
