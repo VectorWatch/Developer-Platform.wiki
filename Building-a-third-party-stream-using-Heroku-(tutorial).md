@@ -51,7 +51,7 @@ git push heroku master
 heroku ps:scale web=1
 ```
 
-Let's now edit the stream created in the Vector platform. If you didn't create a new stream yet, you should do this first by visiting [https://developers.vectorwatch.com/platform/](https://developers.vectorwatch.com/platform/).
+Let's now edit the stream created in the Vector platform. If you didn't create a new stream yet, you should do this first by visiting [https://developers.vectorwatch.com/platform/](https://developer.vectorwatch.com/platform/).
 
 Once you've done that, we should set the newly created heroku app’s URL to your stream. For this, go to the stream’s settings tab and check the specific checkbox that allows you to set the stream URL. We now need the newly created created Heroku app’s link. To get this you may either type `heroku open` in your console, or get it from the Heroku console, where you have all your apps. The link should be something like [https://vector-hello-world.herokuapp.com/](https://vector-hello-world.herokuapp.com/), depending on your app's name. Paste that URL into the stream settings and then save the stream.
 
