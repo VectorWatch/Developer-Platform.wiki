@@ -13,7 +13,7 @@ Another reason why you might want to host your own streams is if you don't want 
 
 ### Steps
 
-Now let's create a new repository that contains all the required files. 
+Now let's create a new repository that contains all the required files.
 ```shell
 mkdir hello-heroku
 cd hello-heroku
@@ -27,14 +27,14 @@ git add .
 git commit -m "Initial commit"
 ```
 
-Now let's check that everything works fine and that you have the necessary requirements. First of all let's install the node requirements and run the code. 
+Now let's check that everything works fine and that you have the necessary requirements. First of all let's install the node requirements and run the code.
 
 ```
 npm install
 npm start
 ```
 
-This should just print to your console that it started running `index.js`. If this fails, please check that you have node and npm both installed. 
+This should just print to your console that it started running `index.js`. If this fails, please check that you have node and npm both installed.
 
 After this, we'll move to Heroku and deploy this application on one of their servers. In order to achieve this, let's create a new app on Heroku.
 
@@ -44,14 +44,14 @@ heroku create vector-hello-world
 
 !Please note that Heroku app names are unique, so you'll have to give it a unique name.
 
-Then, we'll push the changes to this newly created app and we'll make sure it runs on 1 dyno, the free option.  
+Then, we'll push the changes to this newly created app and we'll make sure it runs on 1 dyno, the free option.
 
 ```
 git push heroku master
 heroku ps:scale web=1
 ```
 
-Let's now edit the stream created in the Vector platform. If you didn't create a new stream yet, you should do this first by visiting [https://developers.vectorwatch.com/platform/](https://developer.vectorwatch.com/platform/).
+Let's now edit the stream created in the Vector platform. If you didn't create a new stream yet, you should do this first by visiting [https://developer.vectorwatch.com/platform/](https://developer.vectorwatch.com/platform/).
 
 Once you've done that, we should set the newly created heroku app’s URL to your stream. For this, go to the stream’s settings tab and check the specific checkbox that allows you to set the stream URL. We now need the newly created created Heroku app’s link. To get this you may either type `heroku open` in your console, or get it from the Heroku console, where you have all your apps. The link should be something like [https://vector-hello-world.herokuapp.com/](https://vector-hello-world.herokuapp.com/), depending on your app's name. Paste that URL into the stream settings and then save the stream.
 
@@ -69,7 +69,7 @@ VECTOR_TOKEN {{token}}
 VERSION {{version}}
 ```
 
-As you can see, above there are some variables that you will have to set from the new created stream: 
+As you can see, above there are some variables that you will have to set from the new created stream:
 
 * {{name}} - this is the newly created stream name. Please update this every time you change the stream name.
 * {{uuid}} - the newly created stream uuid. You can find this in the link of your stream(check image below)
