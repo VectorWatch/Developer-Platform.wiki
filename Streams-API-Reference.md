@@ -9,7 +9,7 @@
 All streams should use the VectorWatch module and instantiate it to make sure it runs properly:
 
 ```js
-var VectorWatch = require('vectorwatch-browser');
+var VectorWatch = require('vectorwatch-sdk');
 var vectorWatch = new VectorWatch();
 ```
 
