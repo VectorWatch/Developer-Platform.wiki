@@ -65,6 +65,8 @@ First - make sure that the stream is running in your browser. The "Run" button s
  
 Next, access the webhook URL with a "msg" GET parameter:
 
+*!Important. Your stream needs to be published (at least privately) for the webhook to be forwarded.*
+
 https:// endpoint.vector.watch/VectorCloud/rest/v1/stream/***12345678901234567890***/webhook?msg=Webhook
 
 (please remember to change the stream UUID with yours)
