@@ -34,7 +34,7 @@ function getCurrentTime() {
 
 Now, when a user adds the stream to a watch face, the current server time is displayed on the watch. Next - let's see how we can update it on a regular basis.
 
-To be able to update the stream value, you'll have to use the vectorwatch-storageprovider, which will expose all the data that you need to send those stream push updates, and implement the on schedule method for job scheduling.
+To be able to update the stream value, you'll have to use the vectorwatch-storageprovider, which will expose all the data that you need to send those stream push updates, and implement the `on schedule` method for job scheduling.
 
 To use the storage provider, make sure you require, instantiate and link it to the vectorWatch object:
 
