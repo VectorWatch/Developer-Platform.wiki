@@ -44,6 +44,8 @@ var storageProvider = new StorageProvider();
 vectorWatch.setStorageProvider(storageProvider);
 ```
 
+Then you will have to go to the stream settings and select a value for the schedule expression. For this tutorial you should choose _Every hour on minute_ for the first input and to set the minute to **30**. That will trigger your schedule function to be called every hour at minute 30.
+
 Now all that's left is to define the `on('schedule')` function and to send the desired text with the `pushUpdate` method for every record:
 
 ```js
@@ -58,6 +60,8 @@ vectorWatch.on('schedule', function(records) {
 });
 
 ```
+
+Don't also forget that you need to be subscribed to the stream in order for it to push an update.
 
 Read more about the Storage Provider functionality in our [API Documentation](https://github.com/VectorWatch/Developer-Platform/wiki/StorageProvider).
 
