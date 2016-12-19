@@ -145,34 +145,26 @@ At this point everything should work just fine, and you should be able to test t
 
 The only thing missing is a way to make sure that the stream updates and users don't get stuck with the same value on their wrist forever.
 
-To do this, we'll use a scheduler that will call the Yahoo API every hour for all currency combos that users are subscribed to, then pushing these updates to the end-users:
+To do this, we'll use a scheduler that will call the Yahoo API every hour for all currency combos that users are subscribed to, then pushing these updates to the end-users. Don't also forget to set the stream's schedule expression in settings to a value of _Every hour on minute_.
 
 ```js
-function pushUpdates() {
-    storageProvider.getAllUserSettingsAsync().then(function(records) {
-        records.forEach(function(record) {
-            var settings = record.userSettings;
-            try {
-                getRate(settings['From'].name, settings['To'].name).then(function(body) {
-                    var streamText = getStreamText(settings, body.query.results.rate.Rate);
-                    vectorWatch.pushStreamValue(record.channelLabel, streamText);
-                }).catch(function(e) {
-                    logger.error(e);
-                });
-            } catch(err) {
-                logger.error('on push - malformed user setting: ' + err.message);
-            }
-        });
+vectorWatch.on('schedule', function(records) {
+    logger.info('on schedule');
+
+    records.forEach(function(record) {
+        var settings = record.userSettings;
+        try {
+            getRate(settings['From'].name, settings['To'].name).then(function(body) {
+                var streamText = getStreamText(settings, body.query.results.rate.Rate);
+                record.pushUpdate(streamText);
+            }).catch(function(e) {
+                logger.error(e);
+            });
+        } catch(err) {
+            logger.error('on push - malformed user setting: ' + err.message);
+        }
     });
-}
-
-function scheduleJob() {
-    var scheduleRule = new Schedule.RecurrenceRule();
-    scheduleRule.minute = [0]; // will execute once every hour
-    Schedule.scheduleJob(scheduleRule, pushUpdates);
-}
-
-vectorWatch.createServer(scheduleJob);
+});
 ```
 
 At this point we are all set, and the stream should work as expected.
