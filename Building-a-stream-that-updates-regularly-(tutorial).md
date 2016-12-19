@@ -44,7 +44,7 @@ var storageProvider = new StorageProvider();
 vectorWatch.setStorageProvider(storageProvider);
 ```
 
-Now all that's left is to define the `on(schedule)` function and to send the desired text with the `pushUpdate` method for every record:
+Now all that's left is to define the `on('schedule')` function and to send the desired text with the `pushUpdate` method for every record:
 
 ```js
 vectorWatch.on('schedule', function(records) {
