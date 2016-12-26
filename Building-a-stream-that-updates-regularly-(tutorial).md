@@ -34,15 +34,7 @@ function getCurrentTime() {
 
 Now, when a user adds the stream to a watch face, the current server time is displayed on the watch. Next - let's see how we can update it on a regular basis.
 
-To be able to update the stream value, you'll have to use the vectorwatch-storageprovider, which will expose all the data that you need to send those stream push updates, and implement the `on schedule` method for job scheduling.
-
-To use the storage provider, make sure you require, instantiate and link it to the vectorWatch object:
-
-```js
-var StorageProvider = require('vectorwatch-storageprovider');
-var storageProvider = new StorageProvider();
-vectorWatch.setStorageProvider(storageProvider);
-```
+To be able to update the stream value, you'll have to implement the `on schedule` method for job scheduling.
 
 Then you will have to go to the stream settings and select a value for the schedule expression. For this tutorial you should choose _Every hour on minute_ for the first input and to set the minute to **30**. That will trigger your schedule function to be called every hour at minute 30.
 
@@ -62,8 +54,6 @@ vectorWatch.on('schedule', function(records) {
 ```
 
 Don't also forget that you need to be subscribed to the stream in order for it to push an update.
-
-Read more about the Storage Provider functionality in our [API Documentation](https://github.com/VectorWatch/Developer-Platform/wiki/StorageProvider).
 
 You should be set now. Try testing the stream in the emulator on your watch. 
 
