@@ -67,6 +67,7 @@ STREAM_UUID {{uuid}}
 USER_EMAIL {{user_emal}}
 VECTOR_TOKEN {{token}}
 VERSION {{version}}
+SCHEDULE_EXPRESSION {{expression}}
 ```
 
 As you can see, above there are some variables that you will have to set from the new created stream: 
@@ -76,6 +77,7 @@ As you can see, above there are some variables that you will have to set from th
 * {{user_email}} - your email
 * {{token}} - the stream token. This is available in the current stream settings as a readonly field.
 * {{version}} - the stream version. You can find this in the link of your stream(check image below)
+* {{expression}} - the node schedule expression. Use `*/5 * * * *` in this example to update the stream every 5 minutes. For more information please check [node-schedule](https://github.com/node-schedule/node-schedule) documentation.
 
 ![](http://i132.photobucket.com/albums/q9/radumvlad/13493356_10154555854504341_816735220_o.jpeg)
 
